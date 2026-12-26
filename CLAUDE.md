@@ -11,6 +11,9 @@ en inglés; tablas y columnas de Supabase, y las variables que las reflejan, en 
 
 ## Forma de trabajar
 
+La siguiente tarea y lo que queda por hacer están en `docs/pendientes.md`: leerlo al empezar
+una sesión sin una petición concreta y mantenerlo al día.
+
 Ante cada cambio, decir en una línea qué vía conviene y por qué. Decide el desarrollador:
 
 - **Directo**: arreglos pequeños, textos, estilos.
@@ -19,14 +22,14 @@ Ante cada cambio, decir en una línea qué vía conviene y por qué. Decide el d
   que la propuesta esté aprobada.
 
 Al terminar, justificar las decisiones importantes y qué alternativa se descartó.
-Los cambios con lógica incluyen tests con Vitest (instalarlo con el primero que lo necesite).
+Los cambios con lógica incluyen tests con Vitest, junto al archivo que prueban (`date.test.js`).
 Proponer una regla, un hook o una skill solo si resuelve un problema que ya se ha repetido.
 
 ## Comandos (desde `frontend/`)
 
 - `npm ci`: instalar dependencias
 - `npm run dev`: servidor local en `/ProyectoM/`
-- `npm run lint` y `npm run build`: comprobaciones obligatorias; no hay tests
+- `npm run lint`, `npm test` y `npm run build`: comprobaciones obligatorias
 - `npm run deploy`: compila y publica en GitHub Pages (producción)
 
 Requiere `frontend/.env` (ignorado por git) con `VITE_SUPABASE_URL` y
@@ -44,7 +47,7 @@ Requiere `frontend/.env` (ignorado por git) con `VITE_SUPABASE_URL` y
 
 ## Verificar un cambio
 
-1. Lint y build sin errores nuevos.
+1. Lint, tests y build sin errores.
 2. Si afecta a la interfaz, probarlo en el navegador, en escritorio y por debajo de 768px.
 3. Decir qué no se ha podido probar (p. ej. páginas que requieren iniciar sesión).
 
@@ -53,6 +56,12 @@ datos reales para probar sin permiso.
 
 ## Arquitectura
 
+- `src/features/<nombre>/`: cada funcionalidad con su página, componentes, CSS, utilidades,
+  tests y consultas. Una funcionalidad no importa de otra, salvo de `auth`.
+- Lo que usen dos o más va a `src/components/` (interfaz) o `src/utils/` (funciones; crearla
+  cuando haga falta).
+- Las consultas a Supabase van en el `*Api.js` de cada funcionalidad. Son los únicos que
+  importan `supabaseClient`, junto con `AuthContext`. Lanzan el error y la página lo muestra.
 - Rutas en `src/App.jsx`. Usar siempre `HashRouter`: GitHub Pages no admite `BrowserRouter`.
 - Las páginas internas van dentro del layout `src/layouts/Principal.jsx`. Una página nueva
   necesita su ruta en `App.jsx` y su entrada en `src/data/navigation.js`.
@@ -60,7 +69,7 @@ datos reales para probar sin permiso.
   depende de las políticas RLS de Supabase, que no están en este repositorio.
 - Recuperar contraseña: el email vuelve a `/ProyectoM/`, `AuthContext` detecta
   `PASSWORD_RECOVERY` y `AuthEventHandler` (`App.jsx`) redirige a `/reset-password`.
-- `/ProyectoM/` está fijado en `vite.config.js` y en `Login.jsx`; cambiarlos a la vez.
+- `/ProyectoM/` está fijado en `vite.config.js` y en `features/auth/authApi.js`; cambiarlos a la vez.
 
 ## Supabase
 
@@ -72,8 +81,8 @@ El esquema no está versionado; esto es lo que usa el código:
 | `Viajes` | `id`, `nombre`, `fecha`, `descripcion`, `imagen` |
 | `Recetas` | `id`, `titulo`, `descripcion`, `imagen`, `tiempo` (minutos), `ingredientes`, `preparacion`, `etiquetas` |
 
-- `Viajes.fecha` es texto con formato "marzo de 2024"; se ordena con `utils/date.js`.
-- `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`utils/helpers.js`);
+- `Viajes.fecha` es texto con formato "marzo de 2024"; se ordena con `features/travel/date.js`.
+- `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`features/recipes/pgArray.js`);
   `ingredientes` y `preparacion` se envían como arrays normales.
 - Las imágenes de recetas van al bucket público `recetas`.
 - Si un cambio requiere modificar el esquema o las políticas, dar el SQL al desarrollador para que lo ejecute.
@@ -89,6 +98,6 @@ El esquema no está versionado; esto es lo que usa el código:
   Los callbacks anónimos no se documentan.
 - Si algún día hay Python: docstrings de Google en castellano y `uv`.
 - Un único breakpoint: `768px`. Títulos de página con la clase `.page-title` (`Principal.css`).
-- Las páginas consultan Supabase y pasan los datos por props; los componentes no lo llaman.
+- Las páginas cargan los datos y los pasan por props; los demás componentes no los piden.
 - En páginas nuevas, mostrar los errores al usuario en español, como en `Recipes.jsx`.
 - Iconos de `react-icons`. No añadir dependencias sin consultarlo.
