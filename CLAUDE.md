@@ -5,9 +5,22 @@ React 19 + Vite, Supabase (auth, base de datos y storage) y GitHub Pages. No hay
 
 ## Idioma
 
-Todo en español: respuestas, commits, comentarios, documentación y textos de la interfaz.
+Español: respuestas, commits, comentarios, documentación y textos de la interfaz.
 Los identificadores siguen el patrón actual: componentes, funciones, archivos y clases CSS
 en inglés; tablas y columnas de Supabase, y las variables que las reflejan, en español.
+
+## Forma de trabajar
+
+Ante cada cambio, decir en una línea qué vía conviene y por qué. Decide el desarrollador:
+
+- **Directo**: arreglos pequeños, textos, estilos.
+- **Modo Plan**: varios archivos o enfoque dudoso, sin comportamiento nuevo importante.
+- **OpenSpec**: funcionalidades, cambios de datos, autenticación. No escribir código hasta
+  que la propuesta esté aprobada.
+
+Al terminar, justificar las decisiones importantes y qué alternativa se descartó.
+Los cambios con lógica incluyen tests con Vitest (instalarlo con el primero que lo necesite).
+Proponer una regla, un hook o una skill solo si resuelve un problema que ya se ha repetido.
 
 ## Comandos (desde `frontend/`)
 
@@ -22,15 +35,16 @@ Requiere `frontend/.env` (ignorado por git) con `VITE_SUPABASE_URL` y
 ## Git y despliegue
 
 - `develop`: rama de trabajo. Todo cambio se hace y se commitea aquí.
-- `main`: producción. Solo recibe merges de `develop`, cuando César haya probado y dado el visto bueno.
-- Push, merge a `main` y deploy, solo cuando César lo pida.
-- `npm run deploy` publica lo que haya en el directorio de trabajo, sea cual sea la rama:
-  ejecutarlo solo desde `main`, limpio y con `.env` presente.
+- `main`: producción. Solo recibe merges de `develop`, cuando el desarrollador haya probado y dado el visto bueno.
+- Push, merge a `main` y deploy, solo cuando el desarrollador lo pida.
+- Para publicar: comprobaciones correctas en `develop`, merge a `main`, push, `npm run deploy`,
+  revisar la web y volver a `develop`.
+- `npm run deploy` se detiene si la rama no es `main`, hay cambios sin commitear o faltan las
+  variables de Supabase (`frontend/scripts/comprobar-deploy.js`). No saltarse esa comprobación.
 
 ## Verificar un cambio
 
-1. Lint y build sin errores nuevos. El lint ya tiene dos conocidos: `only-export-components`
-   en `AuthContext.jsx` y `set-state-in-effect` en `Recipes.jsx`. Al corregirlos, borrar esta nota.
+1. Lint y build sin errores nuevos.
 2. Si afecta a la interfaz, probarlo en el navegador, en escritorio y por debajo de 768px.
 3. Decir qué no se ha podido probar (p. ej. páginas que requieren iniciar sesión).
 
@@ -62,7 +76,7 @@ El esquema no está versionado; esto es lo que usa el código:
 - `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`utils/helpers.js`);
   `ingredientes` y `preparacion` se envían como arrays normales.
 - Las imágenes de recetas van al bucket público `recetas`.
-- Si un cambio requiere modificar el esquema o las políticas, dar el SQL a César para que lo ejecute.
+- Si un cambio requiere modificar el esquema o las políticas, dar el SQL al desarrollador para que lo ejecute.
 
 ## Convenciones
 
