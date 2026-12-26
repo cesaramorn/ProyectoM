@@ -1,0 +1,19 @@
+schema: spec-driven
+
+context: |
+  Language: Español
+  All artifacts must be written in Español.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Respetar las reglas de CLAUDE.md. No hay entorno de pruebas: Supabase es el de producción.
+  Describir solo el comportamiento que cambia, no documentar el resto de la aplicación.
+skillsScope: project
+
+rules:
+  proposal:
+    - Una página como máximo.
+    - Indicar qué queda fuera del cambio.
+    - Si cambian el esquema o las políticas RLS, decirlo de forma destacada.
+  tasks:
+    - Tareas pequeñas; las que añaden lógica incluyen sus tests con Vitest.
+    - Terminar con la verificación (lint, build, tests y navegador).
+    - Los cambios en Supabase son una tarea del desarrollador, con el SQL incluido.
