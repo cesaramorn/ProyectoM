@@ -6,9 +6,19 @@ import { useAuth } from "../context/useAuth";
 
 import "./Principal.css";
 
+/**
+ * Estructura común de las páginas internas: menú fijo y contenido de la ruta.
+ *
+ * No comprueba si hay sesión iniciada.
+ */
 function Principal() {
 
   const { signOut } = useAuth();
+  /**
+   * Ejecuta la acción de un botón del menú.
+   *
+   * @param {string} action Nombre de la acción; por ahora solo `"logout"`.
+   */
   const handleMenuAction = (action) => {
     if (action === "logout") signOut();
   };

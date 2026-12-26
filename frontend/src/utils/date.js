@@ -13,6 +13,12 @@ const months = {
   diciembre: 11,
 };
 
+/**
+ * Convierte una fecha como "marzo de 2024" en un objeto `Date`.
+ *
+ * @param {string} dateString Mes y año en castellano, separados por " de ".
+ * @return {Date} Primer día de ese mes, o una fecha inválida si el mes no se reconoce.
+ */
 export function parseSpanishMonthYear(dateString) {
   const [monthName, year] = dateString
     .toLowerCase()

@@ -1,5 +1,14 @@
 import "./TravelCard.css";
 
+/**
+ * Tarjeta de un viaje, con su foto y su descripción.
+ *
+ * @param {object} props Props del componente.
+ * @param {string} props.image URL de la foto.
+ * @param {string} props.title Nombre del viaje.
+ * @param {string} props.date Fecha en texto, como "marzo de 2024".
+ * @param {string} props.description Descripción del viaje.
+ */
 function TravelCard({
   image,
   title,

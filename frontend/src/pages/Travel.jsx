@@ -8,10 +8,16 @@ import { parseSpanishMonthYear } from "../utils/date";
 
 import "./Travel.css";
 
+/**
+ * Página de viajes, del más reciente al más antiguo.
+ */
 function Travel() {
   const [travels, setTravels] = useState([]);
 
   useEffect(() => {
+    /**
+     * Carga los viajes y los ordena. Si falla, solo lo registra en la consola.
+     */
     async function fetchTravels() {
       const { data, error } = await supabase
         .from("Viajes")

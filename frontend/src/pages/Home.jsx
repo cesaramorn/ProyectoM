@@ -7,14 +7,25 @@ import Menu from "../components/menu/Menu";
 
 import "./Home.css";
 
+/**
+ * Página de inicio. Al pulsar el título se muestra u oculta el menú.
+ */
 function Home() {
   const [menuVisible, setMenuVisible] = useState(false);
   const { isAuthenticated, signOut } = useAuth();
 
+  /**
+   * Ejecuta la acción de un botón del menú.
+   *
+   * @param {string} action Nombre de la acción; por ahora solo `"logout"`.
+   */
   const handleMenuAction = (action) => {
     if (action === "logout") signOut();
   };
 
+  /**
+   * Muestra u oculta el menú.
+   */
   const toggleMenu = () => setMenuVisible((prev) => !prev);
 
   const items = isAuthenticated ? privateNavigationItems : publicNavigationItems;

@@ -3,6 +3,12 @@ import { execFileSync } from "node:child_process";
 import process from "node:process";
 import { loadEnv } from "vite";
 
+/**
+ * Ejecuta un comando de git.
+ *
+ * @param {...string} args Argumentos del comando.
+ * @return {string} Salida del comando, sin espacios en los extremos.
+ */
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
 const problems = [];

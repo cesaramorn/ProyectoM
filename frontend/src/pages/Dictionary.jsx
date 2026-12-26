@@ -6,10 +6,16 @@ import WordCard from "../components/dictionary/WordCard";
 
 import "./Dictionary.css";
 
+/**
+ * Página del diccionario, con las palabras en orden alfabético.
+ */
 function Dictionary() {
   const [words, setWords] = useState([]);
 
   useEffect(() => {
+    /**
+     * Carga las palabras y las ordena. Si falla, solo lo registra en la consola.
+     */
     async function fetchWords() {
       const { data, error } = await supabase
         .from("Palabras")

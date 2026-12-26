@@ -15,6 +15,11 @@ import Recipes from "./pages/Recipes";
 import ResetPassword from "./pages/ResetPassword";
 import Travel from "./pages/Travel";
 
+/**
+ * Redirige a `/reset-password` cuando se abre el enlace de recuperación del email.
+ *
+ * Es un componente sin interfaz porque `useNavigate` solo funciona dentro del router.
+ */
 function AuthEventHandler() {
   const { isRecoverySession } = useAuth();
   const navigate = useNavigate();
@@ -28,6 +33,9 @@ function AuthEventHandler() {
   return null;
 }
 
+/**
+ * Componente raíz: proveedor de sesión, fondo animado y rutas.
+ */
 function App() {
   return (
     <AuthProvider>

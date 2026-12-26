@@ -5,6 +5,9 @@ import supabase from "../services/supabaseClient";
 
 import "./Login.css";
 
+/**
+ * Página para elegir una contraseña nueva, a la que se llega desde el email.
+ */
 function ResetPassword() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -13,6 +16,11 @@ function ResetPassword() {
 
   const navigate = useNavigate();
 
+  /**
+   * Valida la contraseña nueva, la guarda y lleva al inicio de sesión.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
+   */
   const handleReset = async (e) => {
     e.preventDefault();
     setError(null);

@@ -7,6 +7,9 @@ import "./Login.css";
 
 import Menu from "../components/menu/Menu";
 
+/**
+ * Página de inicio de sesión, con el formulario para recuperar la contraseña.
+ */
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,6 +20,11 @@ function Login() {
 
   const navigate = useNavigate();
 
+  /**
+   * Inicia sesión y lleva a la página de inicio, o muestra el error.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
+   */
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -36,6 +44,14 @@ function Login() {
     }
   };
 
+  /**
+   * Envía el email para restablecer la contraseña.
+   *
+   * El enlace vuelve a la raíz de la aplicación, donde `AuthEventHandler` redirige a
+   * `/reset-password`. La ruta debe coincidir con `base` en `vite.config.js`.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
+   */
   const handleForgotPassword = async (e) => {
     e.preventDefault();
     setResetSent(false);

@@ -5,6 +5,17 @@ const authorColors = {
   monica: "#a760d3",
 };
 
+/**
+ * Muestra una palabra del diccionario con el color de su autor.
+ *
+ * El autor se compara sin mayúsculas ni tildes. Si no está en `authorColors`, se usa
+ * el color por defecto.
+ *
+ * @param {object} props Props del componente.
+ * @param {string} props.word Palabra.
+ * @param {string} props.definition Definición.
+ * @param {string} [props.author] Nombre del autor.
+ */
 function WordCard({ word, definition, author }) {
   const sanitized = author
     ?.toLowerCase()

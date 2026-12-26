@@ -2,12 +2,21 @@ import { useEffect, useState } from "react";
 import supabase from "../services/supabaseClient";
 import { AuthContext } from "./useAuth";
 
+/**
+ * Mantiene la sesión de Supabase y la comparte con toda la aplicación.
+ *
+ * @param {object} props Props del componente.
+ * @param {React.ReactNode} props.children Componentes que tendrán acceso a la sesión.
+ */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isRecoverySession, setIsRecoverySession] = useState(false);
 
   useEffect(() => {
+    /**
+     * Recupera la sesión guardada en el navegador al abrir la aplicación.
+     */
     const getSession = async () => {
       const { data, error } = await supabase.auth.getSession();
 
@@ -35,6 +44,9 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  /**
+   * Cierra la sesión. El usuario se actualiza a través de `onAuthStateChange`.
+   */
   const signOut = async () => {
     await supabase.auth.signOut();
   };

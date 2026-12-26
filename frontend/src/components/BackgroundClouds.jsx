@@ -1,5 +1,8 @@
 import "./BackgroundClouds.css";
 
+/**
+ * Dibuja las nubes animadas del fondo. Es solo decorativo.
+ */
 function BackgroundClouds() {
   return (
     <div className="clouds">

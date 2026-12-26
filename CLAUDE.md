@@ -82,6 +82,12 @@ El esquema no está versionado; esto es lo que usa el código:
 
 - Cada componente con su CSS al lado. Clases con el nombre del componente como prefijo
   (`recipe-card-title`) y modificadores con `--`. CSS plano, sin librerías de estilos.
+- JSDoc en castellano con el estilo de Google en toda función con nombre: descripción en
+  tercera persona, `@param {tipo} nombre Descripción` y `@return` si devuelve algo (en los
+  componentes, solo las props). El lint exige la forma; el contenido debe explicar el porqué
+  y las particularidades, no repetir el nombre. Actualizarlo en el mismo cambio que el código.
+  Los callbacks anónimos no se documentan.
+- Si algún día hay Python: docstrings de Google en castellano y `uv`.
 - Un único breakpoint: `768px`. Títulos de página con la clase `.page-title` (`Principal.css`).
 - Las páginas consultan Supabase y pasan los datos por props; los componentes no lo llaman.
 - En páginas nuevas, mostrar los errores al usuario en español, como en `Recipes.jsx`.

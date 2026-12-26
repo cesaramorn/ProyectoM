@@ -2,6 +2,18 @@ import { useState } from "react";
 
 import "./RecipeForm.css";
 
+/**
+ * Formulario modal para crear o editar una receta.
+ *
+ * Los valores iniciales se leen solo al montarse: si `recipe` cambia con el formulario
+ * abierto, los campos no se actualizan.
+ *
+ * @param {object} props Props del componente.
+ * @param {object | null} props.recipe Receta que se edita, o `null` para crear una nueva.
+ * @param {(formData: object) => void} props.onSubmit Recibe los datos del formulario, con la
+ *   imagen nueva sin subir en `imagenFile`.
+ * @param {() => void} props.onCancel Se llama al cancelar o al pulsar fuera del formulario.
+ */
 function RecipeForm({ recipe, onSubmit, onCancel }) {
   const isEditing = Boolean(recipe);
 
@@ -15,6 +27,13 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
   const [tagInput, setTagInput] = useState("");
   const [etiquetas, setEtiquetas] = useState(recipe?.etiquetas ?? []);
 
+  /**
+   * Guarda la imagen elegida y genera su vista previa.
+   *
+   * Libera la vista previa anterior para que el navegador no la retenga en memoria.
+   *
+   * @param {React.ChangeEvent<HTMLInputElement>} e Evento del selector de archivos.
+   */
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -25,6 +44,13 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
     setImagenPreview(URL.createObjectURL(file));
   };
 
+  /**
+   * Añade la etiqueta escrita al pulsar Enter o coma, si no está repetida.
+   *
+   * Elimina las comas porque `toPgArray` las usa como separador.
+   *
+   * @param {React.KeyboardEvent<HTMLInputElement>} e Evento de teclado.
+   */
   const handleTagKeyDown = (e) => {
     if (e.key === "Enter" || e.key === ",") {
       e.preventDefault();
@@ -36,10 +62,22 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
     }
   };
 
+  /**
+   * Quita una etiqueta de la lista.
+   *
+   * @param {number} index Posición de la etiqueta.
+   */
   const removeTag = (index) => {
     setEtiquetas(etiquetas.filter((_, i) => i !== index));
   };
 
+  /**
+   * Normaliza los campos y los envía al componente padre.
+   *
+   * Los ingredientes y los pasos se separan por líneas, y las líneas vacías se descartan.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
+   */
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit({

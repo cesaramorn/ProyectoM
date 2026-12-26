@@ -9,6 +9,12 @@ import { parsePgArray, toPgArray } from "../utils/helpers";
 
 import "./Recipes.css";
 
+/**
+ * Obtiene todas las recetas, con las etiquetas convertidas en array.
+ *
+ * @return {Promise<object[]>} Filas de la tabla `Recetas`.
+ * @throws {Error} Si la consulta a Supabase falla.
+ */
 async function loadRecipes() {
   const { data, error } = await supabase
     .from("Recetas")
@@ -19,6 +25,9 @@ async function loadRecipes() {
   return data.map((r) => ({ ...r, etiquetas: parsePgArray(r.etiquetas) }));
 }
 
+/**
+ * Página de recetas: listado, búsqueda, creación, edición y borrado.
+ */
 function Recipes() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,6 +46,11 @@ function Recipes() {
     });
   }, [searchQuery, recipes]);
 
+  /**
+   * Recarga el listado y actualiza los estados de carga y error.
+   *
+   * @return {Promise<void>} Se resuelve al terminar, incluso si la carga falla.
+   */
   const fetchRecipes = useCallback(() => {
     return loadRecipes()
       .then((loadedRecipes) => {
@@ -54,16 +68,31 @@ function Recipes() {
     fetchRecipes();
   }, [fetchRecipes]);
 
+  /**
+   * Abre el formulario vacío.
+   */
   const handleCreate = () => {
     setEditingRecipe(null);
     setShowForm(true);
   };
 
+  /**
+   * Abre el formulario con los datos de una receta.
+   *
+   * @param {object} recipe Receta que se va a editar.
+   */
   const handleEdit = (recipe) => {
     setEditingRecipe(recipe);
     setShowForm(true);
   };
 
+  /**
+   * Guarda la receta, subiendo antes la imagen si se ha elegido una nueva.
+   *
+   * Al cambiar la imagen, la anterior no se borra del almacenamiento.
+   *
+   * @param {object} formData Datos enviados por `RecipeForm`.
+   */
   const handleFormSubmit = async (formData) => {
     try {
       let imagenUrl = editingRecipe?.imagen || null;
@@ -113,11 +142,19 @@ function Recipes() {
     }
   };
 
+  /**
+   * Cierra el formulario sin guardar.
+   */
   const handleFormCancel = () => {
     setShowForm(false);
     setEditingRecipe(null);
   };
 
+  /**
+   * Elimina una receta tras pedir confirmación. No borra su imagen del almacenamiento.
+   *
+   * @param {number | string} id Identificador de la receta.
+   */
   const handleDelete = async (id) => {
     const confirmed = window.confirm("¿Eliminar esta receta?");
     if (!confirmed) return;

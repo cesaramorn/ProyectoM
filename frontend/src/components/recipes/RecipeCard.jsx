@@ -3,9 +3,20 @@ import { FiChevronUp } from "react-icons/fi";
 
 import "./RecipeCard.css";
 
+/**
+ * Tarjeta de receta que se despliega al pulsarla para mostrar el detalle.
+ *
+ * @param {object} props Props del componente.
+ * @param {object} props.recipe Fila de la tabla `Recetas`, con `etiquetas` ya como array.
+ * @param {(recipe: object) => void} props.onEdit Recibe la receta que se quiere editar.
+ * @param {(id: number | string) => void} props.onDelete Recibe el id de la receta que se quiere eliminar.
+ */
 function RecipeCard({ recipe, onEdit, onDelete }) {
   const [expanded, setExpanded] = useState(false);
 
+  /**
+   * Alterna entre la vista resumida y la completa.
+   */
   const handleToggle = () => setExpanded((prev) => !prev);
 
   const tagsEl = Array.isArray(recipe.etiquetas) && recipe.etiquetas.length > 0 && (
