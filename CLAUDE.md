@@ -1,0 +1,74 @@
+# ProyectoM
+
+Web personal de César y Mónica: diccionario de palabras propias, recetas y viajes.
+React 19 + Vite, Supabase (auth, base de datos y storage) y GitHub Pages. No hay backend propio.
+
+## Idioma
+
+Todo en español: respuestas, commits, comentarios, documentación y textos de la interfaz.
+Los identificadores siguen el patrón actual: componentes, funciones, archivos y clases CSS
+en inglés; tablas y columnas de Supabase, y las variables que las reflejan, en español.
+
+## Comandos (desde `frontend/`)
+
+- `npm ci`: instalar dependencias
+- `npm run dev`: servidor local en `/ProyectoM/`
+- `npm run lint` y `npm run build`: comprobaciones obligatorias; no hay tests
+- `npm run deploy`: compila y publica en GitHub Pages (producción)
+
+Requiere `frontend/.env` (ignorado por git) con `VITE_SUPABASE_URL` y
+`VITE_SUPABASE_PUBLISHABLE_KEY`. La build no falla si faltan, pero la app no arranca.
+
+## Git y despliegue
+
+- `develop`: rama de trabajo. Todo cambio se hace y se commitea aquí.
+- `main`: producción. Solo recibe merges de `develop`, cuando César haya probado y dado el visto bueno.
+- Push, merge a `main` y deploy, solo cuando César lo pida.
+- `npm run deploy` publica lo que haya en el directorio de trabajo, sea cual sea la rama:
+  ejecutarlo solo desde `main`, limpio y con `.env` presente.
+
+## Verificar un cambio
+
+1. Lint y build sin errores nuevos. El lint ya tiene dos conocidos: `only-export-components`
+   en `AuthContext.jsx` y `set-state-in-effect` en `Recipes.jsx`. Al corregirlos, borrar esta nota.
+2. Si afecta a la interfaz, probarlo en el navegador, en escritorio y por debajo de 768px.
+3. Decir qué no se ha podido probar (p. ej. páginas que requieren iniciar sesión).
+
+No hay entorno de pruebas: el Supabase local es el de producción. No crear, editar ni borrar
+datos reales para probar sin permiso.
+
+## Arquitectura
+
+- Rutas en `src/App.jsx`. Usar siempre `HashRouter`: GitHub Pages no admite `BrowserRouter`.
+- Las páginas internas van dentro del layout `src/layouts/Principal.jsx`. Una página nueva
+  necesita su ruta en `App.jsx` y su entrada en `src/data/navigation.js`.
+- Las rutas "privadas" no tienen guarda: se abren sin sesión. La protección de los datos
+  depende de las políticas RLS de Supabase, que no están en este repositorio.
+- Recuperar contraseña: el email vuelve a `/ProyectoM/`, `AuthContext` detecta
+  `PASSWORD_RECOVERY` y `AuthEventHandler` (`App.jsx`) redirige a `/reset-password`.
+- `/ProyectoM/` está fijado en `vite.config.js` y en `Login.jsx`; cambiarlos a la vez.
+
+## Supabase
+
+El esquema no está versionado; esto es lo que usa el código:
+
+| Tabla | Columnas |
+|---|---|
+| `Palabras` | `id`, `palabra`, `definicion`, `autor` |
+| `Viajes` | `id`, `nombre`, `fecha`, `descripcion`, `imagen` |
+| `Recetas` | `id`, `titulo`, `descripcion`, `imagen`, `tiempo` (minutos), `ingredientes`, `preparacion`, `etiquetas` |
+
+- `Viajes.fecha` es texto con formato "marzo de 2024"; se ordena con `utils/date.js`.
+- `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`utils/helpers.js`);
+  `ingredientes` y `preparacion` se envían como arrays normales.
+- Las imágenes de recetas van al bucket público `recetas`.
+- Si un cambio requiere modificar el esquema o las políticas, dar el SQL a César para que lo ejecute.
+
+## Convenciones
+
+- Cada componente con su CSS al lado. Clases con el nombre del componente como prefijo
+  (`recipe-card-title`) y modificadores con `--`. CSS plano, sin librerías de estilos.
+- Un único breakpoint: `768px`. Títulos de página con la clase `.page-title` (`Principal.css`).
+- Las páginas consultan Supabase y pasan los datos por props; los componentes no lo llaman.
+- En páginas nuevas, mostrar los errores al usuario en español, como en `Recipes.jsx`.
+- Iconos de `react-icons`. No añadir dependencias sin consultarlo.
