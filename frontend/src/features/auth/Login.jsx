@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { publicNavigationItems } from "../data/navigation";
+import { publicNavigationItems } from "../../data/navigation";
 
-import supabase from "../services/supabaseClient";
+import supabase from "../../services/supabaseClient";
 import "./Login.css";
 
-import Menu from "../components/menu/Menu";
+import Menu from "../../components/menu/Menu";
 
 /**
  * Página de inicio de sesión, con el formulario para recuperar la contraseña.

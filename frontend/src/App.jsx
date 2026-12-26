@@ -1,19 +1,19 @@
 import { useEffect } from "react";
 import { HashRouter, Routes, Route, useNavigate } from "react-router-dom";
-import { AuthProvider } from "./context/AuthContext";
-import { useAuth } from "./context/useAuth";
+import { AuthProvider } from "./features/auth/AuthContext";
+import { useAuth } from "./features/auth/useAuth";
 
 import "./App.css";
 
 import BackgroundClouds from "./components/BackgroundClouds";
 import Layout from "./layouts/Principal";
 
-import Dictionary from "./pages/Dictionary";
-import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Recipes from "./pages/Recipes";
-import ResetPassword from "./pages/ResetPassword";
-import Travel from "./pages/Travel";
+import Dictionary from "./features/dictionary/Dictionary";
+import Home from "./features/home/Home";
+import Login from "./features/auth/Login";
+import Recipes from "./features/recipes/Recipes";
+import ResetPassword from "./features/auth/ResetPassword";
+import Travel from "./features/travel/Travel";
 
 /**
  * Redirige a `/reset-password` cuando se abre el enlace de recuperación del email.

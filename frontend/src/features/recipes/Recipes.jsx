@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 
-import supabase from "../services/supabaseClient";
+import supabase from "../../services/supabaseClient";
 
-import RecipeCard from "../components/recipes/RecipeCard";
-import RecipeForm from "../components/recipes/RecipeForm";
-import { parsePgArray, toPgArray } from "../utils/helpers";
+import RecipeCard from "./RecipeCard";
+import RecipeForm from "./RecipeForm";
+import { parsePgArray, toPgArray } from "./pgArray";
 
 import "./Recipes.css";
 

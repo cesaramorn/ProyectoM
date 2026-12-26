@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 
 import Menu from "../components/menu/Menu";
 import { privateNavigationItems } from "../data/navigation";
-import { useAuth } from "../context/useAuth";
+import { useAuth } from "../features/auth/useAuth";
 
 import "./Principal.css";
 

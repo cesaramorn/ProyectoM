@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parsePgArray, toPgArray } from "./helpers";
+import { parsePgArray, toPgArray } from "./pgArray";
 
 describe("parsePgArray", () => {
   it("devuelve igual un array", () => {

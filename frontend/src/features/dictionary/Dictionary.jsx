@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-import supabase from "../services/supabaseClient";
+import supabase from "../../services/supabaseClient";
 
-import WordCard from "../components/dictionary/WordCard";
+import WordCard from "./WordCard";
 
 import "./Dictionary.css";
 

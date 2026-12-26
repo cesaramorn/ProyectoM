@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
-import supabase from "../services/supabaseClient";
+import supabase from "../../services/supabaseClient";
 
-import TravelCard from "../components/travel/TravelCard";
+import TravelCard from "./TravelCard";
 
-import { parseSpanishMonthYear } from "../utils/date";
+import { parseSpanishMonthYear } from "./date";
 
 import "./Travel.css";
 

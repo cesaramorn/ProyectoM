@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useAuth } from "../context/useAuth";
+import { useAuth } from "../auth/useAuth";
 
-import { publicNavigationItems, privateNavigationItems } from "../data/navigation";
+import { publicNavigationItems, privateNavigationItems } from "../../data/navigation";
 
-import Menu from "../components/menu/Menu";
+import Menu from "../../components/menu/Menu";
 
 import "./Home.css";
 
