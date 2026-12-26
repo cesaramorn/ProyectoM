@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-import supabase from "../../services/supabaseClient";
-
 import WordCard from "./WordCard";
+import { fetchWords } from "./wordsApi";
 
 import "./Dictionary.css";
 
@@ -16,24 +15,17 @@ function Dictionary() {
     /**
      * Carga las palabras y las ordena. Si falla, solo lo registra en la consola.
      */
-    async function fetchWords() {
-      const { data, error } = await supabase
-        .from("Palabras")
-        .select("*");
+    async function loadWords() {
+      try {
+        const loadedWords = await fetchWords();
 
-      if (error) {
+        setWords(loadedWords.sort((a, b) => a.palabra.localeCompare(b.palabra)));
+      } catch (error) {
         console.error("Error loading words:", error);
-        return;
       }
-
-      const sortedWords = [...data].sort((a, b) =>
-        a.palabra.localeCompare(b.palabra)
-      );
-
-      setWords(sortedWords);
     }
 
-    fetchWords();
+    loadWords();
   }, []);
 
   return (

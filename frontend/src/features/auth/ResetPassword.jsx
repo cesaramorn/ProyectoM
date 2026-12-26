@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import supabase from "../../services/supabaseClient";
+import { updatePassword } from "./authApi";
 
 import "./Login.css";
 
@@ -36,15 +36,12 @@ function ResetPassword() {
       return;
     }
 
-    const { error: updateError } = await supabase.auth.updateUser({
-      password,
-    });
-
-    if (updateError) {
-      setError(updateError.message);
-    } else {
+    try {
+      await updatePassword(password);
       setMessage("Contraseña actualizada correctamente.");
       setTimeout(() => navigate("/login", { replace: true }), 2500);
+    } catch (err) {
+      setError(err.message);
     }
   };
 

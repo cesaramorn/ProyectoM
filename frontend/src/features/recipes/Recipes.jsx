@@ -1,29 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 
-import supabase from "../../services/supabaseClient";
-
 import RecipeCard from "./RecipeCard";
 import RecipeForm from "./RecipeForm";
-import { parsePgArray, toPgArray } from "./pgArray";
+import { deleteRecipe, fetchRecipes, saveRecipe } from "./recipesApi";
 
 import "./Recipes.css";
-
-/**
- * Obtiene todas las recetas, con las etiquetas convertidas en array.
- *
- * @return {Promise<object[]>} Filas de la tabla `Recetas`.
- * @throws {Error} Si la consulta a Supabase falla.
- */
-async function loadRecipes() {
-  const { data, error } = await supabase
-    .from("Recetas")
-    .select("*");
-
-  if (error) throw error;
-
-  return data.map((r) => ({ ...r, etiquetas: parsePgArray(r.etiquetas) }));
-}
 
 /**
  * Página de recetas: listado, búsqueda, creación, edición y borrado.
@@ -51,8 +33,8 @@ function Recipes() {
    *
    * @return {Promise<void>} Se resuelve al terminar, incluso si la carga falla.
    */
-  const fetchRecipes = useCallback(() => {
-    return loadRecipes()
+  const refreshRecipes = useCallback(() => {
+    return fetchRecipes()
       .then((loadedRecipes) => {
         setRecipes(loadedRecipes);
         setError(null);
@@ -65,8 +47,8 @@ function Recipes() {
   }, []);
 
   useEffect(() => {
-    fetchRecipes();
-  }, [fetchRecipes]);
+    refreshRecipes();
+  }, [refreshRecipes]);
 
   /**
    * Abre el formulario vacío.
@@ -87,55 +69,18 @@ function Recipes() {
   };
 
   /**
-   * Guarda la receta, subiendo antes la imagen si se ha elegido una nueva.
-   *
-   * Al cambiar la imagen, la anterior no se borra del almacenamiento.
+   * Guarda la receta y, si todo va bien, cierra el formulario y recarga el listado.
    *
    * @param {object} formData Datos enviados por `RecipeForm`.
    */
   const handleFormSubmit = async (formData) => {
     try {
-      let imagenUrl = editingRecipe?.imagen || null;
-
-      if (formData.imagenFile) {
-        const file = formData.imagenFile;
-        const filePath = `${Date.now()}_${file.name}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from("recetas")
-          .upload(filePath, file);
-
-        if (uploadError) throw uploadError;
-
-        const { data: urlData } = supabase.storage
-          .from("recetas")
-          .getPublicUrl(filePath);
-
-        imagenUrl = urlData.publicUrl;
-      }
-
-      const dbData = { ...formData, imagen: imagenUrl, etiquetas: toPgArray(formData.etiquetas) };
-      delete dbData.imagenFile;
-
-      if (editingRecipe) {
-        const { error } = await supabase
-          .from("Recetas")
-          .update(dbData)
-          .eq("id", editingRecipe.id);
-
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from("Recetas")
-          .insert([dbData]);
-
-        if (error) throw error;
-      }
+      await saveRecipe(formData, editingRecipe);
 
       setShowForm(false);
       setEditingRecipe(null);
       setError(null);
-      fetchRecipes();
+      refreshRecipes();
     } catch (err) {
       console.error("Recipe operation error:", err);
       setError(err.message || "Error al guardar la receta");
@@ -151,7 +96,7 @@ function Recipes() {
   };
 
   /**
-   * Elimina una receta tras pedir confirmación. No borra su imagen del almacenamiento.
+   * Elimina una receta tras pedir confirmación.
    *
    * @param {number | string} id Identificador de la receta.
    */
@@ -160,15 +105,10 @@ function Recipes() {
     if (!confirmed) return;
 
     try {
-      const { error } = await supabase
-        .from("Recetas")
-        .delete()
-        .eq("id", id);
-
-      if (error) throw error;
+      await deleteRecipe(id);
 
       setError(null);
-      fetchRecipes();
+      refreshRecipes();
     } catch (err) {
       console.error("Error deleting recipe:", err);
       setError(err.message || "Error al eliminar la receta");

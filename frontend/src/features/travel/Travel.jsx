@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 
-import supabase from "../../services/supabaseClient";
-
 import TravelCard from "./TravelCard";
 
 import { parseSpanishMonthYear } from "./date";
+import { fetchTravels } from "./travelsApi";
 
 import "./Travel.css";
 
@@ -18,26 +17,23 @@ function Travel() {
     /**
      * Carga los viajes y los ordena. Si falla, solo lo registra en la consola.
      */
-    async function fetchTravels() {
-      const { data, error } = await supabase
-        .from("Viajes")
-        .select("*");
+    async function loadTravels() {
+      try {
+        const loadedTravels = await fetchTravels();
 
-      if (error) {
+        setTravels(
+          loadedTravels.sort(
+            (a, b) =>
+              parseSpanishMonthYear(b.fecha) -
+              parseSpanishMonthYear(a.fecha)
+          )
+        );
+      } catch (error) {
         console.error("Error fetching travels:", error);
-        return;
       }
-
-      const sortedTravels = [...data].sort(
-        (a, b) =>
-          parseSpanishMonthYear(b.fecha) -
-          parseSpanishMonthYear(a.fecha)
-      );
-
-      setTravels(sortedTravels);
     }
 
-    fetchTravels();
+    loadTravels();
   }, []);
 
   return (

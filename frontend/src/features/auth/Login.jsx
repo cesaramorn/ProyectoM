@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { publicNavigationItems } from "../../data/navigation";
 
-import supabase from "../../services/supabaseClient";
+import { sendPasswordReset, signIn } from "./authApi";
 import "./Login.css";
 
 import Menu from "../../components/menu/Menu";
@@ -28,27 +28,20 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      if (error.message === "Invalid login credentials") {
+    try {
+      await signIn(email, password);
+      navigate("/");
+    } catch (err) {
+      if (err.message === "Invalid login credentials") {
         setError("Invalid email or password.");
       } else {
         setError("Unexpected error. Please try again.");
       }
-    } else {
-      navigate("/");
     }
   };
 
   /**
    * Envía el email para restablecer la contraseña.
-   *
-   * El enlace vuelve a la raíz de la aplicación, donde `AuthEventHandler` redirige a
-   * `/reset-password`. La ruta debe coincidir con `base` en `vite.config.js`.
    *
    * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
    */
@@ -56,16 +49,12 @@ function Login() {
     e.preventDefault();
     setResetSent(false);
 
-    const redirectTo = window.location.origin + "/ProyectoM/";
-    const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
-      redirectTo,
-    });
-
-    if (error) {
-      setError(error.message);
-    } else {
+    try {
+      await sendPasswordReset(resetEmail);
       setResetSent(true);
       setError(null);
+    } catch (err) {
+      setError(err.message);
     }
   };
 
