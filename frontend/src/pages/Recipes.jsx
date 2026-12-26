@@ -9,6 +9,16 @@ import { parsePgArray, toPgArray } from "../utils/helpers";
 
 import "./Recipes.css";
 
+async function loadRecipes() {
+  const { data, error } = await supabase
+    .from("Recetas")
+    .select("*");
+
+  if (error) throw error;
+
+  return data.map((r) => ({ ...r, etiquetas: parsePgArray(r.etiquetas) }));
+}
+
 function Recipes() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,22 +37,17 @@ function Recipes() {
     });
   }, [searchQuery, recipes]);
 
-  const fetchRecipes = useCallback(async () => {
-    try {
-      const { data, error } = await supabase
-        .from("Recetas")
-        .select("*");
-
-      if (error) throw error;
-
-      setRecipes(data.map((r) => ({ ...r, etiquetas: parsePgArray(r.etiquetas) })));
-      setError(null);
-    } catch (err) {
-      console.error("Error fetching recipes:", err);
-      setError(err.message || "Error al cargar las recetas");
-    } finally {
-      setLoading(false);
-    }
+  const fetchRecipes = useCallback(() => {
+    return loadRecipes()
+      .then((loadedRecipes) => {
+        setRecipes(loadedRecipes);
+        setError(null);
+      })
+      .catch((err) => {
+        console.error("Error fetching recipes:", err);
+        setError(err.message || "Error al cargar las recetas");
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
