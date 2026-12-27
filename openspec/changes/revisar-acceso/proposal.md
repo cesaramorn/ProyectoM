@@ -20,6 +20,7 @@ aparecido más fallos en la entrada a la web: enlaces caducados sin explicación
 - **Salir:** cierra la sesión solo en ese dispositivo y avisa si falla.
 - **Menú:** todas las opciones a la vista en escritorio y desplegable en móvil. Indica la página actual.
 - **Inicio:** la frase sigue abriendo el menú, con una pista discreta y uso con teclado.
+- **Sesión visible en el inicio:** con ella iniciada, un saludo con el nombre y el corazón en rojo.
 - **Diseño:** tarjeta de acceso renovada con los mismos colores, letra y nubes.
 
 **Fuera del cambio:** contenido de Recetas, Viajes y Diccionario (solo verán el menú nuevo), registro,
@@ -41,4 +42,4 @@ cambio de contraseña con la sesión iniciada y etiquetas de recetas con comilla
 - **Código:** `App.jsx`, `App.css`, `features/auth`, `features/home`, `components/menu`,
   `components/BackgroundClouds.css`, `layouts/Principal.jsx` e `index.html`.
 - **Supabase:** URL de retorno, email de recuperación y longitud mínima de contraseña, en el panel.
-- **Datos:** no se modifica ninguna fila. **Dependencias:** ninguna nueva.
+- **Datos:** el desarrollador añade el nombre a los metadatos de cada cuenta; no cambia ninguna tabla. **Dependencias:** ninguna nueva.

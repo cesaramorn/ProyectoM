@@ -23,6 +23,7 @@
 - [x] 3.3 Convertir la frase del inicio en botón, añadir la pista y esperar a conocer la sesión; verificar con teclado
 - [x] 3.4 Respetar el movimiento reducido en nubes y pista; verificar emulando la preferencia
 - [x] 3.5 Poner `lang="es"`, descripción y favicon en `index.html`, y quitar de `docs/pendientes.md` lo terminado; verificar en el navegador
+- [x] 3.6 Mostrar en el inicio el saludo y el corazón en rojo con sesión, y documentar en `CLAUDE.md` cómo guardar el nombre; verificar con tests y en el navegador, con y sin sesión
 
 ## 4. Verificación
 
@@ -31,3 +32,4 @@
 - [ ] 4.3 Comprobar con sesión que Recetas, Viajes y Diccionario se ven bien bajo el menú nuevo
 - [ ] 4.4 **Desarrollador:** revisar en los dos proyectos la URL de retorno, el email de recuperación en español y la longitud mínima de contraseña
 - [ ] 4.5 **Desarrollador:** probar en desarrollo con un email real el cambio completo, cancelar, recargar, un enlace ya usado y «Salir» con dos dispositivos
+- [ ] 4.6 **Desarrollador:** guardar el nombre de cada cuenta en los dos proyectos

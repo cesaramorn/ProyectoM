@@ -103,6 +103,15 @@ el editor SQL (el email no se guarda en git):
 insert into privado.miembros (user_id) select id from auth.users where email = 'EMAIL';
 ```
 
+El saludo del inicio usa el nombre guardado en la cuenta (sin él, dice «Hola de nuevo»). Solo sirve
+para saludar, no para permisos. Se ve al volver a iniciar sesión:
+
+```sql
+update auth.users
+set raw_user_meta_data = coalesce(raw_user_meta_data, '{}') || '{"nombre": "NOMBRE"}'
+where email = 'EMAIL';
+```
+
 Esto es lo que usa el código (`Cartas` y
 `Planes` existen, pero la web no las usa):
 

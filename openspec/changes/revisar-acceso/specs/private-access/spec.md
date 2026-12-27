@@ -50,3 +50,19 @@ La opción «Salir» SHALL cerrar la sesión únicamente en el dispositivo donde
 #### Scenario: Fallo al salir
 - **WHEN** no se puede cerrar la sesión
 - **THEN** ve un error en español y la sesión sigue iniciada
+
+### Requirement: El inicio indica si hay sesión
+La página de inicio SHALL saludar a quien tiene la sesión iniciada y distinguirla visualmente de quien
+no la tiene, sin abrir el menú por sí sola.
+
+#### Scenario: Con sesión y nombre
+- **WHEN** alguien con sesión y nombre guardado en su cuenta abre el inicio
+- **THEN** ve un saludo con su nombre, el corazón en rojo suave y el menú cerrado
+
+#### Scenario: Cuenta sin nombre
+- **WHEN** la cuenta no tiene nombre guardado
+- **THEN** ve un saludo sin nombre
+
+#### Scenario: Sin sesión
+- **WHEN** alguien sin sesión abre el inicio, o la cierra estando en él
+- **THEN** no ve ningún saludo y el corazón es gris

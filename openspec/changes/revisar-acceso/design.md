@@ -54,6 +54,10 @@ tabulador. *Descartado:* barra inferior en móvil, que obligaría a cambiar esas
 **9. Piezas de acceso propias.** `AuthCard` y `PasswordField` viven en `features/auth/`, porque solo
 las usa esa funcionalidad. Los colores pasan a variables en `App.css`; las subpáginas no se migran.
 
+**10. Nombre en los metadatos de la cuenta.** Llega con la sesión, sin otra consulta, y no se escribe en
+el código. Su dueño puede cambiarlo, así que solo sirve para saludar. *Descartado:* una columna en
+`privado.miembros`, que exigiría una migración y dar acceso de lectura a esa tabla.
+
 ## Risks / Trade-offs
 
 - [La URL de retorno no está permitida en Supabase] → el desarrollador la revisa en los dos proyectos
