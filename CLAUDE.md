@@ -103,6 +103,10 @@ el editor SQL (el email no se guarda en git):
 insert into privado.miembros (user_id) select id from auth.users where email = 'EMAIL';
 ```
 
+Esa persona debe estar también en la organización de Supabase, con el mismo email: sin SMTP propio,
+Supabase solo envía el email de recuperación a sus miembros. César y Mónica ya lo están y les funciona
+(comprobado el 2026-12-27).
+
 El saludo del inicio usa el nombre guardado en la cuenta (sin él, dice «Hola de nuevo»). Solo sirve
 para saludar, no para permisos. Se ve al volver a iniciar sesión:
 
