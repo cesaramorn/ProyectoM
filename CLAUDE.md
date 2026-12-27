@@ -60,15 +60,14 @@ web publicada usan los datos reales: no crear, editar ni borrar nada ahí para p
 
 - `src/features/<nombre>/`: cada funcionalidad con su página, componentes, CSS, utilidades,
   tests y consultas. Una funcionalidad no importa de otra, salvo de `auth`.
-- Lo que usen dos o más va a `src/components/` (interfaz) o `src/utils/` (funciones; crearla
-  cuando haga falta).
+- Lo que usen dos o más va a `src/components/` (interfaz) o `src/utils/` (funciones).
 - Las consultas a Supabase van en el `*Api.js` de cada funcionalidad. Son los únicos que
   importan `supabaseClient`, junto con `AuthContext`. Lanzan el error y la página lo muestra.
 - Rutas en `src/App.jsx`. Usar siempre `HashRouter`: GitHub Pages no admite `BrowserRouter`.
 - Las páginas internas van dentro del layout `src/layouts/Principal.jsx`. Una página nueva
   necesita su ruta en `App.jsx` y su entrada en `src/data/navigation.js`.
-- Las rutas "privadas" no tienen guarda: se abren sin sesión. La protección de los datos
-  depende de las políticas RLS de Supabase (`supabase/migrations/`).
+- Las rutas privadas van dentro de `RequireAuth` (`App.jsx`), que sin sesión lleva al login y
+  después devuelve a la página pedida. Es solo comodidad: los datos los protegen las políticas RLS.
 - Recuperar contraseña: el email vuelve a `/ProyectoM/`, `AuthContext` detecta
   `PASSWORD_RECOVERY` y `AuthEventHandler` (`App.jsx`) redirige a `/reset-password`.
 - `/ProyectoM/` está fijado en `vite.config.js` y en `features/auth/authApi.js`; cambiarlos a la vez.
@@ -88,7 +87,18 @@ es una migración nueva; las ya aplicadas no se editan:
 3. Con el visto bueno, el desarrollador la ejecuta en el editor SQL de producción.
 4. Comprobar que los catálogos de los dos proyectos coinciden.
 
-La migración inicial no se ejecuta en producción. Esto es lo que usa el código (`Cartas` y
+La migración inicial no se ejecuta en producción.
+
+Solo ven y editan el contenido las cuentas de `privado.miembros`; tener sesión no basta. Las
+políticas nuevas deben usar `(select privado.es_miembro())`, y las tablas nuevas nacen sin permisos
+para la API: hay que dárselos en su migración. Para añadir una cuenta, el desarrollador ejecuta en
+el editor SQL (el email no se guarda en git):
+
+```sql
+insert into privado.miembros (user_id) select id from auth.users where email = 'EMAIL';
+```
+
+Esto es lo que usa el código (`Cartas` y
 `Planes` existen, pero la web no las usa):
 
 | Tabla | Columnas |
@@ -100,7 +110,10 @@ La migración inicial no se ejecuta en producción. Esto es lo que usa el códig
 - `Viajes.fecha` es texto con formato "marzo de 2024"; se ordena con `features/travel/date.js`.
 - `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`features/recipes/pgArray.js`);
   `ingredientes` y `preparacion` se envían como arrays normales.
-- Las imágenes de recetas van al bucket público `recetas`.
+- Las fotos están en los buckets privados `recetas` y `viajes`. `imagen` guarda la URL pública, que
+  ya no abre la foto pero identifica el archivo; para mostrarla se usa `imagenUrl`, un enlace
+  temporal que añade `src/utils/storageImages.js`. No guardar nunca `imagenUrl`.
+- Tipos y tamaño permitidos: en los buckets y en `features/recipes/imageFile.js`; cambiarlos a la vez.
 
 ## Convenciones
 

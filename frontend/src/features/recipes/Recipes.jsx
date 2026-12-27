@@ -98,14 +98,14 @@ function Recipes() {
   /**
    * Elimina una receta tras pedir confirmación.
    *
-   * @param {number | string} id Identificador de la receta.
+   * @param {object} recipe Receta que se va a eliminar.
    */
-  const handleDelete = async (id) => {
+  const handleDelete = async (recipe) => {
     const confirmed = window.confirm("¿Eliminar esta receta?");
     if (!confirmed) return;
 
     try {
-      await deleteRecipe(id);
+      await deleteRecipe(recipe);
 
       setError(null);
       refreshRecipes();

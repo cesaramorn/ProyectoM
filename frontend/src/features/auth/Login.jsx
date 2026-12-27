@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { publicNavigationItems } from "../../data/navigation";
 
+import { getReturnPath } from "./access";
 import { sendPasswordReset, signIn } from "./authApi";
 import "./Login.css";
 
@@ -19,9 +20,10 @@ function Login() {
   const [resetSent, setResetSent] = useState(false);
 
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   /**
-   * Inicia sesión y lleva a la página de inicio, o muestra el error.
+   * Inicia sesión y lleva a la página que se había solicitado, o muestra el error.
    *
    * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
    */
@@ -30,7 +32,7 @@ function Login() {
 
     try {
       await signIn(email, password);
-      navigate("/");
+      navigate(getReturnPath(state), { replace: true });
     } catch (err) {
       if (err.message === "Invalid login credentials") {
         setError("Invalid email or password.");

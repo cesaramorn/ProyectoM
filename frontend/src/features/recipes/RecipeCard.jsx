@@ -7,9 +7,9 @@ import "./RecipeCard.css";
  * Tarjeta de receta que se despliega al pulsarla para mostrar el detalle.
  *
  * @param {object} props Props del componente.
- * @param {object} props.recipe Fila de la tabla `Recetas`, con `etiquetas` ya como array.
+ * @param {object} props.recipe Receta de `fetchRecipes`: con `etiquetas` como array e `imagenUrl`.
  * @param {(recipe: object) => void} props.onEdit Recibe la receta que se quiere editar.
- * @param {(id: number | string) => void} props.onDelete Recibe el id de la receta que se quiere eliminar.
+ * @param {(recipe: object) => void} props.onDelete Recibe la receta que se quiere eliminar.
  */
 function RecipeCard({ recipe, onEdit, onDelete }) {
   const [expanded, setExpanded] = useState(false);
@@ -31,10 +31,10 @@ function RecipeCard({ recipe, onEdit, onDelete }) {
     <article className={`recipe-card${expanded ? " recipe-card--expanded" : ""}`} onClick={handleToggle}>
       {!expanded && (
         <div className="recipe-card-header">
-          {recipe.imagen && (
+          {recipe.imagenUrl && (
             <img
               className="recipe-card-image"
-              src={recipe.imagen}
+              src={recipe.imagenUrl}
               alt={recipe.titulo}
               loading="lazy"
             />
@@ -54,11 +54,11 @@ function RecipeCard({ recipe, onEdit, onDelete }) {
 
       {expanded && (
         <div className="recipe-card-body" onClick={(e) => e.stopPropagation()}>
-          {recipe.imagen ? (
+          {recipe.imagenUrl ? (
             <div className="recipe-card-hero-wrapper">
               <img
                 className="recipe-card-hero"
-                src={recipe.imagen}
+                src={recipe.imagenUrl}
                 alt={recipe.titulo}
                 loading="lazy"
               />
@@ -111,7 +111,7 @@ function RecipeCard({ recipe, onEdit, onDelete }) {
             </button>
             <button
               className="recipe-card-btn recipe-card-btn--delete"
-              onClick={() => onDelete(recipe.id)}
+              onClick={() => onDelete(recipe)}
             >
               Eliminar
             </button>

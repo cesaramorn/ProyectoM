@@ -42,6 +42,12 @@
   color: #333;
 }
 
+.recipe-form-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #c0392b;
+}
+
 .recipe-form-input,
 .recipe-form-textarea {
   padding: 0.65rem 0.75rem;

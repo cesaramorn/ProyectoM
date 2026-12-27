@@ -12,6 +12,7 @@ import Dictionary from "./features/dictionary/Dictionary";
 import Home from "./features/home/Home";
 import Login from "./features/auth/Login";
 import Recipes from "./features/recipes/Recipes";
+import RequireAuth from "./features/auth/RequireAuth";
 import ResetPassword from "./features/auth/ResetPassword";
 import Travel from "./features/travel/Travel";
 
@@ -51,10 +52,12 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* Private routes */}
-            <Route element={<Layout />}>
-              <Route path="/travel" element={<Travel />} />
-              <Route path="/dictionary" element={<Dictionary />} />
-              <Route path="/recipes" element={<Recipes />} />
+            <Route element={<RequireAuth />}>
+              <Route element={<Layout />}>
+                <Route path="/travel" element={<Travel />} />
+                <Route path="/dictionary" element={<Dictionary />} />
+                <Route path="/recipes" element={<Recipes />} />
+              </Route>
             </Route>
 
             <Route path="*" element={<Home />} />

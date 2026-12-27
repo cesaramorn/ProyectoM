@@ -46,7 +46,7 @@ function Travel() {
         {travels.map((travel) => (
           <TravelCard
             key={travel.id}
-            image={travel.imagen}
+            image={travel.imagenUrl}
             title={travel.nombre}
             date={travel.fecha}
             description={travel.descripcion}

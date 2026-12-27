@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { getImageError, IMAGE_TYPES } from "./imageFile";
+
 import "./RecipeForm.css";
 
 /**
@@ -20,7 +22,8 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
   const [titulo, setTitulo] = useState(recipe?.titulo ?? "");
   const [descripcion, setDescripcion] = useState(recipe?.descripcion ?? "");
   const [imagenFile, setImagenFile] = useState(null);
-  const [imagenPreview, setImagenPreview] = useState(recipe?.imagen ?? "");
+  const [imagenPreview, setImagenPreview] = useState(recipe?.imagenUrl ?? "");
+  const [imagenError, setImagenError] = useState(null);
   const [tiempo, setTiempo] = useState(recipe?.tiempo ?? "");
   const [ingredientes, setIngredientes] = useState(recipe?.ingredientes?.join("\n") ?? "");
   const [preparacion, setPreparacion] = useState(recipe?.preparacion?.join("\n") ?? "");
@@ -28,7 +31,7 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
   const [etiquetas, setEtiquetas] = useState(recipe?.etiquetas ?? []);
 
   /**
-   * Guarda la imagen elegida y genera su vista previa.
+   * Guarda la imagen elegida y genera su vista previa, o explica por qué no se puede usar.
    *
    * Libera la vista previa anterior para que el navegador no la retenga en memoria.
    *
@@ -37,6 +40,15 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const fileError = getImageError(file);
+    setImagenError(fileError);
+    if (fileError) {
+      // El selector se queda vacío y se mantiene la imagen que hubiera antes.
+      e.target.value = "";
+      return;
+    }
+
     if (imagenPreview && imagenPreview.startsWith("blob:")) {
       URL.revokeObjectURL(imagenPreview);
     }
@@ -131,9 +143,10 @@ function RecipeForm({ recipe, onSubmit, onCancel }) {
           <input
             className="recipe-form-input"
             type="file"
-            accept="image/*"
+            accept={IMAGE_TYPES.join(",")}
             onChange={handleFileChange}
           />
+          {imagenError && <p className="recipe-form-error">{imagenError}</p>}
         </div>
 
         <div className="recipe-form-field">

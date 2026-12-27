@@ -9,7 +9,7 @@ import "./Principal.css";
 /**
  * Estructura común de las páginas internas: menú fijo y contenido de la ruta.
  *
- * No comprueba si hay sesión iniciada.
+ * No comprueba si hay sesión: de eso se encarga `RequireAuth`, que la envuelve en `App.jsx`.
  */
 function Principal() {
 

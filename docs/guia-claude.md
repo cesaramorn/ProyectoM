@@ -36,6 +36,56 @@ Con OpenSpec, los pasos 2 a 6 son:
 
 Cada cambio vive en `openspec/changes/`. Al archivarlo, lo acordado pasa a `openspec/specs/`.
 
+## Ejemplo real: OpenSpec para proteger la web
+
+OpenSpec consiste en ponerse de acuerdo por escrito antes de programar. Como los planos de una
+reforma: es más fácil mover una pared en el papel que cuando ya está construida.
+
+Se usa aquí porque el cambio toca datos personales y un error podría dejaros sin acceso.
+
+### Qué se quiere conseguir
+
+| Ahora | Después |
+|---|---|
+| Para ver el contenido basta con tener una cuenta | Además, la cuenta tiene que estar en una lista: la vuestra |
+| Quien tenga el enlace de una foto puede verla | Los enlaces caducan y solo se dan a quien está en la lista |
+| Se puede subir cualquier tipo de archivo | Solo imágenes de hasta 8 MB |
+| Las fotos de recetas que se cambian se quedan guardadas | Se borran al dejar de usarse |
+| Las páginas internas se abren vacías sin sesión | Llevan al login y luego a la página que querías ver |
+
+### Qué hay en cada documento
+
+Están en `openspec/changes/limitar-acceso-privado/`:
+
+| Documento | Pregunta que responde | Qué mirar al revisarlo |
+|---|---|---|
+| `proposal.md` | ¿Qué se cambia y por qué? | Si falta o sobra algo |
+| `specs/` | ¿Cómo debe comportarse la web? | Si cada situación acaba como esperas |
+| `design.md` | ¿Cómo se va a hacer? | Las decisiones y sus riesgos |
+| `tasks.md` | ¿En qué pasos? | Qué te toca hacer a ti |
+
+Si tienes poco tiempo, lee `proposal.md` y las situaciones de `specs/`.
+
+### Cómo se hará sin cortar la web
+
+1. Se prepara la lista, sin quitar nada todavía.
+2. Se apuntan vuestras dos cuentas.
+3. Se publica la web nueva, que ya sabe pedir enlaces temporales.
+4. Se cierra el acceso a todo lo demás.
+
+Es como cambiar una cerradura: primero se reparten las llaves nuevas y después se quita la antigua.
+Todo se hace antes en desarrollo, con datos inventados.
+
+### Por dónde va
+
+- [x] Revisar los permisos y copiar la estructura de la base de datos a desarrollo.
+- [x] Escribir la propuesta.
+- [x] Tu aprobación, y el registro de cuentas nuevas cerrado.
+- [x] Programarlo en desarrollo (`/openspec-apply-change`).
+- [x] Probarlo tú y dar el visto bueno.
+- [ ] **Pasarlo a producción**, en el orden de arriba.
+- [ ] Archivar la propuesta (`/openspec-archive-change`): lo acordado queda como referencia.
+
 ## Cambios en la base de datos
 
 Claude escribe la migración en `supabase/migrations/` y la aplica en desarrollo. Tú la pruebas con

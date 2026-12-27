@@ -1,11 +1,15 @@
 import supabase from "../../services/supabaseClient";
+import { addImageUrls, getStoragePath } from "../../utils/storageImages";
 
 import { parsePgArray, toPgArray } from "./pgArray";
 
+// Suficiente para tener la página abierta un buen rato; al recargar se piden otros.
+const IMAGE_URL_SECONDS = 8 * 60 * 60;
+
 /**
- * Obtiene todas las recetas, con las etiquetas convertidas en array.
+ * Obtiene todas las recetas, con las etiquetas en array y un enlace temporal a su foto.
  *
- * @return {Promise<object[]>} Filas de la tabla `Recetas`.
+ * @return {Promise<object[]>} Filas de la tabla `Recetas`, con `imagenUrl`.
  * @throws {Error} Si la consulta a Supabase falla.
  */
 export async function fetchRecipes() {
@@ -15,14 +19,18 @@ export async function fetchRecipes() {
 
   if (error) throw error;
 
-  return data.map((r) => ({ ...r, etiquetas: parsePgArray(r.etiquetas) }));
+  const recipes = data.map((r) => ({ ...r, etiquetas: parsePgArray(r.etiquetas) }));
+
+  return addImageUrls(recipes, "recetas", (paths) =>
+    supabase.storage.from("recetas").createSignedUrls(paths, IMAGE_URL_SECONDS)
+  );
 }
 
 /**
  * Sube una imagen al bucket `recetas`, con la fecha delante para no repetir nombres.
  *
  * @param {File} file Imagen elegida en el formulario.
- * @return {Promise<string>} URL pública de la imagen.
+ * @return {Promise<string>} URL que se guarda en la receta para identificar el archivo.
  * @throws {Error} Si la subida falla.
  */
 async function uploadRecipeImage(file) {
@@ -42,9 +50,31 @@ async function uploadRecipeImage(file) {
 }
 
 /**
+ * Borra del almacenamiento la foto de una receta, si la tiene.
+ *
+ * Si falla solo lo registra: la receta ya está guardada o eliminada, y lo único que queda es un
+ * archivo sin uso.
+ *
+ * @param {string | null | undefined} imagen URL guardada en la receta.
+ */
+async function removeRecipeImage(imagen) {
+  const path = getStoragePath(imagen, "recetas");
+  if (!path) return;
+
+  try {
+    const { error } = await supabase.storage.from("recetas").remove([path]);
+
+    if (error) throw error;
+  } catch (error) {
+    console.error("Error removing image:", error);
+  }
+}
+
+/**
  * Crea o actualiza una receta, subiendo antes la imagen si se ha elegido una nueva.
  *
- * Al cambiar la imagen, la anterior no se borra del almacenamiento.
+ * La foto anterior se borra al final, para que un fallo nunca deje la receta sin foto. Si no se
+ * puede guardar, se borra la que se acaba de subir.
  *
  * @param {object} formData Datos enviados por `RecipeForm`.
  * @param {object | null} currentRecipe Receta que se edita, o `null` para crear una nueva.
@@ -52,9 +82,8 @@ async function uploadRecipeImage(file) {
  */
 export async function saveRecipe(formData, currentRecipe) {
   const { imagenFile, ...fields } = formData;
-  const imagen = imagenFile
-    ? await uploadRecipeImage(imagenFile)
-    : currentRecipe?.imagen || null;
+  const newImage = imagenFile ? await uploadRecipeImage(imagenFile) : null;
+  const imagen = newImage || currentRecipe?.imagen || null;
 
   const row = { ...fields, imagen, etiquetas: toPgArray(fields.etiquetas) };
 
@@ -62,20 +91,27 @@ export async function saveRecipe(formData, currentRecipe) {
     ? await supabase.from("Recetas").update(row).eq("id", currentRecipe.id)
     : await supabase.from("Recetas").insert([row]);
 
-  if (error) throw error;
+  if (error) {
+    await removeRecipeImage(newImage);
+    throw error;
+  }
+
+  if (newImage) await removeRecipeImage(currentRecipe?.imagen);
 }
 
 /**
- * Elimina una receta. No borra su imagen del almacenamiento.
+ * Elimina una receta y después su foto.
  *
- * @param {number | string} id Identificador de la receta.
+ * @param {object} recipe Receta que se va a eliminar.
  * @throws {Error} Si el borrado falla.
  */
-export async function deleteRecipe(id) {
+export async function deleteRecipe(recipe) {
   const { error } = await supabase
     .from("Recetas")
     .delete()
-    .eq("id", id);
+    .eq("id", recipe.id);
 
   if (error) throw error;
+
+  await removeRecipeImage(recipe.imagen);
 }
