@@ -68,8 +68,13 @@ web publicada usan los datos reales: no crear, editar ni borrar nada ahí para p
   necesita su ruta en `App.jsx` y su entrada en `src/data/navigation.js`.
 - Las rutas privadas van dentro de `RequireAuth` (`App.jsx`), que sin sesión lleva al login y
   después devuelve a la página pedida. Es solo comodidad: los datos los protegen las políticas RLS.
-- Recuperar contraseña: el email vuelve a `/ProyectoM/`, `AuthContext` detecta
-  `PASSWORD_RECOVERY` y `AuthEventHandler` (`App.jsx`) redirige a `/reset-password`.
+- Recuperar contraseña: se pide en `/forgot-password` y el email vuelve a `/ProyectoM/#access_token=…`,
+  que entra por la ruta `*` (no convertirla en una redirección: se perderían los datos del enlace).
+  `AuthContext` marca la recuperación en `localStorage` y `RecoveryGate` solo deja ver
+  `/reset-password` hasta guardar o cancelar. Al guardar se cierran todas las sesiones y se vuelve al
+  login. La lógica está en `features/auth/recovery.js`.
+- Los errores de acceso se traducen por su `code` en `features/auth/authErrors.js`. La longitud mínima
+  de contraseña está en `features/auth/validation.js` y en el panel de Supabase; cambiarlas a la vez.
 - `/ProyectoM/` está fijado en `vite.config.js` y en `features/auth/authApi.js`; cambiarlos a la vez.
 
 ## Supabase

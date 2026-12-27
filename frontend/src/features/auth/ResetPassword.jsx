@@ -1,84 +1,140 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
-import { updatePassword } from "./authApi";
-
-import "./Login.css";
+import { closeSession, updatePassword } from "./authApi";
+import AuthCard from "./AuthCard";
+import { getAuthErrorMessage } from "./authErrors";
+import PasswordField from "./PasswordField";
+import { useAuth } from "./useAuth";
+import { MIN_PASSWORD_LENGTH, validateNewPassword } from "./validation";
 
 /**
- * Página para elegir una contraseña nueva, a la que se llega desde el email.
+ * Página para elegir una contraseña nueva. Solo se muestra si se llega desde el enlace del email.
+ *
+ * Al terminar se cierran todas las sesiones: quien conociera la contraseña anterior queda fuera.
  */
 function ResetPassword() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [message, setMessage] = useState(null);
   const [error, setError] = useState(null);
+  const [isBusy, setIsBusy] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
 
+  const { loading, recoveryPending } = useAuth();
   const navigate = useNavigate();
 
   /**
-   * Valida la contraseña nueva, la guarda y lleva al inicio de sesión.
+   * Cierra la sesión y va al login. Si falla, permanece en la página para poder reintentarlo.
    *
-   * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
+   * @param {"local" | "global"} scope Solo este dispositivo o todos.
+   * @param {object} [state] Estado de navegación para el login.
    */
-  const handleReset = async (e) => {
-    e.preventDefault();
+  const leave = async (scope, state) => {
+    setIsBusy(true);
     setError(null);
-    setMessage(null);
-
-    if (password.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres.");
-      return;
-    }
-
-    if (password !== confirm) {
-      setError("Las contraseñas no coinciden.");
-      return;
-    }
 
     try {
-      await updatePassword(password);
-      setMessage("Contraseña actualizada correctamente.");
-      setTimeout(() => navigate("/login", { replace: true }), 2500);
+      await closeSession(scope);
+      navigate("/login", { replace: true, state });
     } catch (err) {
-      setError(err.message);
+      setError(getAuthErrorMessage(err));
+      setIsBusy(false);
     }
   };
 
+  /**
+   * Comprueba y guarda la contraseña nueva, y después cierra todas las sesiones.
+   *
+   * @param {React.FormEvent<HTMLFormElement>} e Evento de envío.
+   */
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const invalid = validateNewPassword(password, confirm);
+    setError(invalid);
+    if (invalid) return;
+
+    setIsBusy(true);
+    try {
+      await updatePassword(password);
+    } catch (err) {
+      setError(getAuthErrorMessage(err));
+      setIsBusy(false);
+      return;
+    }
+
+    setIsSaved(true);
+    await leave("global", { passwordUpdated: true });
+  };
+
+  if (loading) return null;
+  // Con `isBusy`, la sesión se acaba de cerrar a propósito y falta un instante para ir al login.
+  if (!recoveryPending && !isBusy) {
+    return <Navigate to="/forgot-password" replace state={{ invalidLink: true }} />;
+  }
+
+  if (isSaved) {
+    return (
+      <AuthCard title="Contraseña actualizada" hasMenu={false}>
+        <div className="auth-card-form">
+          <p className="auth-card-message auth-card-message--success" role="status">
+            Tu contraseña ya ha cambiado. Falta cerrar las sesiones abiertas.
+          </p>
+          {error && (
+            <p className="auth-card-message auth-card-message--error" role="alert">{error}</p>
+          )}
+          <button
+            type="button"
+            className="auth-card-submit"
+            disabled={isBusy}
+            onClick={() => leave("global", { passwordUpdated: true })}
+          >
+            {isBusy ? "Cerrando sesiones…" : "Reintentar"}
+          </button>
+        </div>
+      </AuthCard>
+    );
+  }
+
   return (
-    <div className="login">
-      <form className="login-form" onSubmit={handleReset} noValidate>
-        <h2 className="login-title">Restablecer contraseña</h2>
+    <AuthCard title="Nueva contraseña" hasMenu={false}>
+      <form className="auth-card-form" onSubmit={handleSubmit} noValidate>
+        <p className="auth-card-text">
+          Usa al menos {MIN_PASSWORD_LENGTH} caracteres. Al guardarla se cerrará la sesión en todos
+          tus dispositivos.
+        </p>
 
-        <input
-          type="password"
-          placeholder="Nueva contraseña"
+        <PasswordField
+          label="Nueva contraseña"
+          name="new-password"
           value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-            if (error) setError(null);
-          }}
-          required
-          minLength={6}
+          onChange={setPassword}
+          autoComplete="new-password"
         />
-
-        <input
-          type="password"
-          placeholder="Confirmar contraseña"
+        <PasswordField
+          label="Repite la contraseña"
+          name="confirm-password"
           value={confirm}
-          onChange={(e) => {
-            setConfirm(e.target.value);
-            if (error) setError(null);
-          }}
-          required
+          onChange={setConfirm}
+          autoComplete="new-password"
         />
 
-        <button type="submit">Actualizar contraseña</button>
+        {error && (
+          <p className="auth-card-message auth-card-message--error" role="alert">{error}</p>
+        )}
 
-        {message && <p className="login-success">{message}</p>}
-        {error && <p className="login-error">{error}</p>}
+        <button type="submit" className="auth-card-submit" disabled={isBusy}>
+          {isBusy ? "Un momento…" : "Guardar contraseña"}
+        </button>
+        <button
+          type="button"
+          className="auth-card-link"
+          disabled={isBusy}
+          onClick={() => leave("local")}
+        >
+          Cancelar
+        </button>
       </form>
-    </div>
+    </AuthCard>
   );
 }
 

@@ -1,0 +1,130 @@
+.auth-page {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(60px + 1.5rem) 1rem 1.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem 2rem;
+
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(27, 27, 50, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.auth-card-title {
+  margin: 0 0 1.5rem;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.auth-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.auth-card-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* Botones y enlaces */
+.auth-card-submit {
+  min-height: 48px;
+  padding: 0 1rem;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+
+  background-color: var(--color-ink);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.auth-card-submit:hover:not(:disabled) {
+  background-color: var(--color-accent);
+}
+
+.auth-card-submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.auth-card-link {
+  align-self: center;
+  padding: 0.35rem 0.5rem;
+
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.auth-card-link:hover {
+  color: var(--color-ink);
+}
+
+.auth-card-submit:focus-visible,
+.auth-card-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Mensajes */
+.auth-card-message {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+
+  font-size: 0.9rem;
+  line-height: 1.45;
+
+  border-radius: 10px;
+}
+
+.auth-card-message--error {
+  color: var(--color-error);
+  background-color: #fdeeec;
+}
+
+.auth-card-message--success {
+  color: var(--color-success);
+  background-color: #e8f6ee;
+}
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding-top: calc(52px + 1rem);
+  }
+
+  .auth-card {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .auth-card-title {
+    font-size: 1.9rem;
+  }
+}

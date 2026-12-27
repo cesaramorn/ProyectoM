@@ -77,3 +77,30 @@
     transform: translateX(-130vw);
   }
 }
+
+/* Repartidas y quietas: sin animación se quedarían fuera de la pantalla. */
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation: none;
+  }
+
+  .cloud1 {
+    transform: translateX(calc(220px + 8vw));
+  }
+
+  .cloud2 {
+    transform: translateX(calc(320px + 55vw));
+  }
+
+  .cloud3 {
+    transform: translateX(calc(180px + 20vw));
+  }
+
+  .cloud4 {
+    transform: translateX(calc(-260px - 10vw));
+  }
+
+  .cloud5 {
+    transform: translateX(calc(-200px - 35vw));
+  }
+}

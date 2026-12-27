@@ -2,6 +2,14 @@
   --color-bg-start: #d7e9f7;
   --color-bg-end: #eef6fc;
   --cloud-color: rgba(255, 255, 255, 0.75);
+
+  --color-ink: #1b1b32;
+  --color-muted: #555b70;
+  --color-accent: #b84700;
+  --color-error: #a3261b;
+  --color-success: #1b6b3c;
+  --color-field-border: #868ba0;
+  --color-focus: #d95700;
 }
 
 body {

@@ -1,46 +1,57 @@
-.menu-item {
-  flex: 1;
-
-  text-align: center;
-
-  border-right: 1px solid rgba(0, 0, 0, 0.2);
+.menu-item--danger {
+  margin-left: auto;
 }
 
-.menu-item:last-child {
-  border-right: none;
-}
-
-.menu-item__link,
-.menu-item button {
+.menu-item-link {
   display: block;
-  padding: 0.75rem 0;
-  color: #1b1b32;
+  padding: 0.6rem 1rem;
+
   font-family: inherit;
-  font-size: inherit;
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+  text-decoration: none;
+
   background: none;
   border: none;
-  text-decoration: none;
+  border-radius: 999px;
   cursor: pointer;
-  width: 100%;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.menu-item__link:hover,
-.menu-item button:hover {
-  color: #ff6600;
+.menu-item-link:hover {
+  color: var(--color-accent);
 }
 
-.menu-item__link.menu-item__link--danger {
-  color: #c0392b;
+.menu-item-link[aria-current="page"] {
+  background-color: rgba(27, 27, 50, 0.09);
 }
 
-.menu-item__link.menu-item__link--danger:hover {
-  color: #e74c3c;
+.menu-item--danger .menu-item-link {
+  color: var(--color-error);
+}
+
+.menu-item--danger .menu-item-link:hover {
+  background-color: rgba(163, 38, 27, 0.08);
+}
+
+.menu-item-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -2px;
 }
 
 @media (max-width: 768px) {
-  .menu-item__link {
-    font-size: 0.9rem;
+  .menu-item--danger {
+    margin-left: 0;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(27, 27, 50, 0.12);
+  }
+
+  .menu-item-link {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-radius: 10px;
   }
 }
