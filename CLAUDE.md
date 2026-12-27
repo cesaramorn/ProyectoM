@@ -32,8 +32,10 @@ Proponer una regla, un hook o una skill solo si resuelve un problema que ya se h
 - `npm run lint`, `npm test` y `npm run build`: comprobaciones obligatorias
 - `npm run deploy`: compila y publica en GitHub Pages (producción)
 
-Requiere `frontend/.env` (ignorado por git) con `VITE_SUPABASE_URL` y
-`VITE_SUPABASE_PUBLISHABLE_KEY`. La build no falla si faltan, pero la app no arranca.
+Requiere `frontend/.env.development` (proyecto de pruebas, lo usa `npm run dev`) y
+`frontend/.env.production` (datos reales, lo usan `build` y `deploy`), ignorados por git, con
+`VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. La build no falla si faltan, pero la app
+no arranca. No crear `frontend/.env`: Vite lo cargaría en los dos entornos.
 
 ## Git y despliegue
 
@@ -51,8 +53,8 @@ Requiere `frontend/.env` (ignorado por git) con `VITE_SUPABASE_URL` y
 2. Si afecta a la interfaz, probarlo en el navegador, en escritorio y por debajo de 768px.
 3. Decir qué no se ha podido probar (p. ej. páginas que requieren iniciar sesión).
 
-No hay entorno de pruebas: el Supabase local es el de producción. No crear, editar ni borrar
-datos reales para probar sin permiso.
+Las pruebas se hacen con `npm run dev`, contra el proyecto de desarrollo. `npm run preview` y la
+web publicada usan los datos reales: no crear, editar ni borrar nada ahí para probar sin permiso.
 
 ## Arquitectura
 
@@ -72,6 +74,9 @@ datos reales para probar sin permiso.
 - `/ProyectoM/` está fijado en `vite.config.js` y en `features/auth/authApi.js`; cambiarlos a la vez.
 
 ## Supabase
+
+Hay dos proyectos y un servidor MCP para cada uno (`.mcp.json`): `supabase-dev`, con escritura, y
+`supabase-prod`, de solo lectura. No leer filas reales si basta con el esquema.
 
 El esquema no está versionado; esto es lo que usa el código:
 

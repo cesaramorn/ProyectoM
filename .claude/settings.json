@@ -16,9 +16,11 @@
       "Bash(npm run deploy *)",
       "PowerShell(git push *)",
       "PowerShell(git merge *)",
-      "PowerShell(npm run deploy *)"
+      "PowerShell(npm run deploy *)",
+      "mcp__supabase-prod__execute_sql"
     ],
     "deny": [
+      "mcp__supabase-prod__apply_migration",
       "Read(/frontend/.env)",
       "Read(/frontend/.env.*)"
     ]

@@ -12,43 +12,37 @@ servicio externo).
 
 - Dos proyectos de Supabase: el actual queda como producción y se crea uno de desarrollo con
   datos inventados.
-- MCP con lectura y escritura en ambos. En producción, cada SQL o migración pide confirmación.
+- MCP con escritura en desarrollo y de solo lectura en producción: un error o un texto malicioso
+  no puede tocar los datos reales. Las migraciones de producción las ejecuta el desarrollador en
+  el editor SQL de Supabase.
 - Sin la CLI de Supabase: extraer el esquema con ella requiere Docker.
 
-### 1. Pasos del desarrollador
+**Hecho:** los dos proyectos, los dos archivos de entorno, `.mcp.json` y los permisos.
 
-1. Crear en Supabase el proyecto `proyectom-dev`, en la misma región que el actual. Comprobar
-   antes que el plan lo admite sin coste; los proyectos gratuitos pueden pausarse por inactividad.
-2. Renombrar `frontend/.env` a `.env.production` y crear `.env.development` con la URL y la
-   clave *publishable* del proyecto nuevo. Vite elige el archivo según el comando: si falta el
-   de desarrollo, la app falla en lugar de usar los datos reales.
-3. Dar a Claude las dos referencias de proyecto (el `xxxx` de `https://xxxx.supabase.co`).
-   Nunca las claves.
+### 1. Terminar de conectar el MCP
 
-### 2. Conectar el MCP
+- El desarrollador autoriza `supabase-dev` y `supabase-prod` con `/mcp` en una sesión nueva.
+- Claude comprueba que cada servidor apunta a su proyecto (`.mcp.json`) y que producción es de solo
+  lectura consultando `current_user` y `transaction_read_only`, sin intentar escribir.
+- Si los dos servidores chocan al estar conectados a la vez, dejar solo el que haga falta.
 
-- `.mcp.json` en la raíz con `supabase-dev` y `supabase-prod`, cada uno limitado a su proyecto:
-  `https://mcp.supabase.com/mcp?project_ref=...` (con `&read_only=true` sería de solo lectura).
-- En `.claude/settings.json`, las escrituras de producción siempre en `ask`.
-- Autorizar los dos con `/mcp` en una sesión nueva. Se entra con la cuenta, sin claves.
-- Reglas para `CLAUDE.md`: probar antes en desarrollo, enseñar el SQL y su efecto antes de
-  tocar producción, y no leer filas reales si basta con el esquema.
-
-### 3. Esquema en git
+### 2. Esquema en git
 
 - `supabase/migrations/`: migración inicial con tablas, políticas y bucket, reconstruida desde
-  producción solo con lecturas. No se ejecuta en producción, donde ya existe.
+  producción leyendo solo catálogos, no filas, y fiel a ella aunque tenga defectos. No se ejecuta
+  en producción, donde ya existe.
 - `supabase/seed.sql`: datos inventados. Nunca datos ni emails reales.
 - Aplicar ambas en desarrollo y crear allí un usuario de prueba.
 - Desde entonces, cada cambio es una migración: desarrollo, prueba y, con visto bueno, producción.
 - Comprobar que las tablas, columnas y políticas de los dos proyectos coinciden.
 
-### 4. Revisar permisos de acceso
+### 3. Revisar permisos de acceso
 
 Repasar los avisos de Supabase y las políticas de tablas y almacenamiento, y dar un informe al
 desarrollador. Las correcciones van con OpenSpec, junto con la protección de rutas.
 
-Actualizar también `README.md` (los dos archivos de entorno) y `docs/guia-claude.md`.
+No guardar en git detalles de fallos sin resolver. Al terminar, actualizar `CLAUDE.md` (esquema
+versionado y flujo de migraciones), `openspec/config.yaml` y `docs/guia-claude.md`.
 
 ## Después
 

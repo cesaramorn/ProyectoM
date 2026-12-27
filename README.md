@@ -7,7 +7,8 @@ Esto solo es una página que dice que te quiero.
 Requiere Node.js 24.15 o superior. Todos los comandos se ejecutan desde `frontend/`.
 
 1. Instala las dependencias: `npm ci`.
-2. Crea el archivo `frontend/.env`:
+2. Crea `frontend/.env.development` (proyecto de pruebas, para `npm run dev`) y
+   `frontend/.env.production` (datos reales, para compilar y publicar), cada uno con:
 
    ```
    VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
@@ -17,6 +18,6 @@ Requiere Node.js 24.15 o superior. Todos los comandos se ejecutan desde `fronten
    Los valores están en el panel de Supabase, en **Connect** o en **Settings → API Keys**.
    Estas variables quedan visibles en la web publicada: usa solo la clave *publishable*,
    nunca una clave secreta (`sb_secret_...` o `service_role`).
-3. Arranca la aplicación: `npm run dev`. Si cambias `.env`, reiníciala.
+3. Arranca la aplicación: `npm run dev`. Si cambias `.env.development`, reiníciala.
 
 La forma de trabajar está en [docs/guia-claude.md](docs/guia-claude.md).

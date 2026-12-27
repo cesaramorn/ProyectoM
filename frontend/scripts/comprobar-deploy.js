@@ -24,7 +24,7 @@ if (git("status", "--porcelain", "--untracked-files=no")) {
 
 const env = loadEnv("production", process.cwd());
 for (const name of ["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"]) {
-  if (!env[name]) problems.push(`Falta la variable ${name} (frontend/.env).`);
+  if (!env[name]) problems.push(`Falta la variable ${name} (frontend/.env.production).`);
 }
 
 if (problems.length > 0) {
