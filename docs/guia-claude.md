@@ -11,6 +11,7 @@ Para el desarrollador. Las reglas que sigue Claude están en `CLAUDE.md`.
 | Modo Plan | Acordar el enfoque antes de tocar nada | Cambios medianos |
 | OpenSpec | Acordar por escrito el comportamiento y conservarlo | Funcionalidades y datos |
 | Skills | Instrucciones que se cargan solo al usarlas | Las de OpenSpec |
+| MCP de Supabase | Consultar y cambiar la base de datos | Escritura en desarrollo, solo lectura en producción |
 | Hooks | Lo que debe ocurrir siempre, sin depender de la memoria de Claude | Ninguno todavía |
 
 ## Cuándo añadir algo más
@@ -18,7 +19,6 @@ Para el desarrollador. Las reglas que sigue Claude están en `CLAUDE.md`.
 - **Regla en `CLAUDE.md`**: has corregido lo mismo dos veces.
 - **Hook**: la regla ya está escrita y aun así se incumple.
 - **Skill propia**: repites las mismas instrucciones tres o más veces.
-- **MCP de Supabase**: los cambios de esquema y políticas se vuelven habituales.
 
 ## Ciclo de un cambio
 
@@ -35,6 +35,12 @@ Con OpenSpec, los pasos 2 a 6 son:
 `/openspec-apply-change` → probar → `/openspec-archive-change`
 
 Cada cambio vive en `openspec/changes/`. Al archivarlo, lo acordado pasa a `openspec/specs/`.
+
+## Cambios en la base de datos
+
+Claude escribe la migración en `supabase/migrations/` y la aplica en desarrollo. Tú la pruebas con
+`npm run dev` y, si te convence, la ejecutas en el editor SQL del proyecto de producción. Después,
+pídele que compruebe que los dos proyectos coinciden.
 
 ## Una buena petición
 

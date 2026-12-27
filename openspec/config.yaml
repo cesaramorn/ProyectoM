@@ -4,7 +4,7 @@ context: |
   Language: Español
   All artifacts must be written in Español.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
-  Respetar las reglas de CLAUDE.md. No hay entorno de pruebas: Supabase es el de producción.
+  Respetar las reglas de CLAUDE.md. Hay un proyecto de Supabase de desarrollo y otro de producción.
   Describir solo el comportamiento que cambia, no documentar el resto de la aplicación.
 skillsScope: project
 
@@ -16,4 +16,4 @@ rules:
   tasks:
     - Tareas pequeñas; las que añaden lógica incluyen sus tests con Vitest.
     - Terminar con la verificación (lint, build, tests y navegador).
-    - Los cambios en Supabase son una tarea del desarrollador, con el SQL incluido.
+    - Los cambios en Supabase son una migración que se aplica y prueba en desarrollo; ejecutarla en producción es una tarea del desarrollador.

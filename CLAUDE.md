@@ -68,7 +68,7 @@ web publicada usan los datos reales: no crear, editar ni borrar nada ahí para p
 - Las páginas internas van dentro del layout `src/layouts/Principal.jsx`. Una página nueva
   necesita su ruta en `App.jsx` y su entrada en `src/data/navigation.js`.
 - Las rutas "privadas" no tienen guarda: se abren sin sesión. La protección de los datos
-  depende de las políticas RLS de Supabase, que no están en este repositorio.
+  depende de las políticas RLS de Supabase (`supabase/migrations/`).
 - Recuperar contraseña: el email vuelve a `/ProyectoM/`, `AuthContext` detecta
   `PASSWORD_RECOVERY` y `AuthEventHandler` (`App.jsx`) redirige a `/reset-password`.
 - `/ProyectoM/` está fijado en `vite.config.js` y en `features/auth/authApi.js`; cambiarlos a la vez.
@@ -78,7 +78,18 @@ web publicada usan los datos reales: no crear, editar ni borrar nada ahí para p
 Hay dos proyectos y un servidor MCP para cada uno (`.mcp.json`): `supabase-dev`, con escritura, y
 `supabase-prod`, de solo lectura. No leer filas reales si basta con el esquema.
 
-El esquema no está versionado; esto es lo que usa el código:
+El esquema está en `supabase/migrations/` y los datos inventados de desarrollo, en
+`supabase/seed.sql` (nunca datos ni emails reales). Cada cambio de esquema, políticas o buckets
+es una migración nueva; las ya aplicadas no se editan:
+
+1. Aplicarla en desarrollo con `apply_migration` y guardar el mismo SQL en
+   `<versión>_<nombre>.sql`, con la versión que devuelve `list_migrations`.
+2. Probarla con `npm run dev`.
+3. Con el visto bueno, el desarrollador la ejecuta en el editor SQL de producción.
+4. Comprobar que los catálogos de los dos proyectos coinciden.
+
+La migración inicial no se ejecuta en producción. Esto es lo que usa el código (`Cartas` y
+`Planes` existen, pero la web no las usa):
 
 | Tabla | Columnas |
 |---|---|
@@ -90,7 +101,6 @@ El esquema no está versionado; esto es lo que usa el código:
 - `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`features/recipes/pgArray.js`);
   `ingredientes` y `preparacion` se envían como arrays normales.
 - Las imágenes de recetas van al bucket público `recetas`.
-- Si un cambio requiere modificar el esquema o las políticas, dar el SQL al desarrollador para que lo ejecute.
 
 ## Convenciones
 
