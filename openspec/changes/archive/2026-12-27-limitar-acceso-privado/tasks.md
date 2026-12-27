@@ -37,10 +37,10 @@
 ## 6. Producción (con el visto bueno del desarrollador)
 
 - [x] 6.1 El desarrollador cierra el registro en Authentication; verificar en el panel que está desactivado
-- [ ] 6.2 El desarrollador ejecuta la migración A y añade las dos cuentas; verificar que la lista tiene exactamente dos
-- [ ] 6.3 Publicar la web cuando el desarrollador lo pida; verificar que se ven los datos y las fotos
-- [ ] 6.4 El desarrollador ejecuta la migración B; verificar la web con las dos cuentas
-- [ ] 6.5 Comparar los catálogos de los dos proyectos y revisar los avisos de producción; verificar que coinciden y que no queda ninguno sin explicar
+- [x] 6.2 El desarrollador ejecuta la migración A y añade las dos cuentas; verificar que la lista tiene exactamente dos
+- [x] 6.3 Publicar la web cuando el desarrollador lo pida; verificar que se ven los datos y las fotos
+- [x] 6.4 El desarrollador ejecuta la migración B; verificar la web con las dos cuentas
+- [x] 6.5 Comparar los catálogos de los dos proyectos y revisar los avisos de producción; verificar que coinciden y que no queda ninguno sin explicar
 
 ## Workflow follow-up
 
