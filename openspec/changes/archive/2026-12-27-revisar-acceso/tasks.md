@@ -29,7 +29,7 @@
 
 - [x] 4.1 Lint, tests, build y `npm audit` sin errores
 - [x] 4.2 Recorrer en el navegador el inicio y las páginas de acceso, en escritorio y por debajo de 768px
-- [ ] 4.3 Comprobar con sesión que Recetas, Viajes y Diccionario se ven bien bajo el menú nuevo
-- [ ] 4.4 **Desarrollador:** revisar en los dos proyectos la URL de retorno, el email de recuperación en español y la longitud mínima de contraseña
-- [ ] 4.5 **Desarrollador:** probar en desarrollo con un email real el cambio completo, cancelar, recargar, un enlace ya usado y «Salir» con dos dispositivos
-- [ ] 4.6 **Desarrollador:** guardar el nombre de cada cuenta en los dos proyectos
+- [x] 4.3 Comprobar con sesión que Recetas, Viajes y Diccionario se ven bien bajo el menú nuevo
+- [x] 4.4 **Desarrollador:** revisar en los dos proyectos la URL de retorno, el email de recuperación en español y la longitud mínima de contraseña
+- [x] 4.5 **Desarrollador:** probar en desarrollo con un email real el cambio completo, cancelar, recargar, un enlace ya usado y «Salir» con dos dispositivos
+- [x] 4.6 **Desarrollador:** guardar el nombre de cada cuenta en los dos proyectos
