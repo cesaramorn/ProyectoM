@@ -121,7 +121,7 @@ Esto es lo que usa el código (`Cartas` y
 
 | Tabla | Columnas |
 |---|---|
-| `Palabras` | `id`, `palabra`, `definicion`, `autor` |
+| `Palabras` | `id`, `palabra` (única, sin distinguir mayúsculas), `definicion`, `autor` («César» o «Mónica») |
 | `Viajes` | `id`, `nombre`, `fecha`, `descripcion`, `imagen` |
 | `Recetas` | `id`, `titulo`, `descripcion`, `imagen`, `tiempo` (minutos), `ingredientes`, `preparacion`, `etiquetas` |
 

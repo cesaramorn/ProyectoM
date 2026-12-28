@@ -1,0 +1,11 @@
+.delete-word {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.delete-word-text {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

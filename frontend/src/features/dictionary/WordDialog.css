@@ -1,0 +1,104 @@
+.word-dialog {
+  width: calc(100% - 2rem);
+  max-width: 520px;
+  max-height: calc(100dvh - 2rem);
+  padding: 2rem;
+  overflow-y: auto;
+
+  color: var(--color-ink);
+  background-color: white;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(27, 27, 50, 0.25);
+}
+
+.word-dialog::backdrop {
+  background-color: rgba(27, 27, 50, 0.45);
+}
+
+.word-dialog-title {
+  margin: 0 0 1.25rem;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.word-dialog-error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-error);
+
+  background-color: #fdeeec;
+  border-radius: 10px;
+}
+
+.word-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.word-dialog-button {
+  min-height: 48px;
+  padding: 0 1.4rem;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+
+  background-color: white;
+  border: 1px solid var(--color-field-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.word-dialog-button:hover:not(:disabled) {
+  background-color: rgba(27, 27, 50, 0.07);
+}
+
+.word-dialog-button--primary {
+  color: white;
+  background-color: var(--color-ink);
+  border-color: transparent;
+}
+
+.word-dialog-button--primary:hover:not(:disabled) {
+  background-color: var(--color-accent);
+}
+
+.word-dialog-button--danger {
+  color: white;
+  background-color: var(--color-error);
+  border-color: transparent;
+}
+
+.word-dialog-button--danger:hover:not(:disabled) {
+  background-color: #7f1c13;
+}
+
+.word-dialog-button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.word-dialog-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .word-dialog {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .word-dialog-button {
+    flex: 1;
+    padding: 0 0.75rem;
+  }
+}

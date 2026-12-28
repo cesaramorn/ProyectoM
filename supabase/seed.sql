@@ -6,7 +6,7 @@
 insert into public."Palabras" (id, palabra, autor, definicion) values
   ('00000000-0000-4000-8000-000000000101', 'Sofanauta', 'César', 'Persona que explora el universo sin levantarse del sofá.'),
   ('00000000-0000-4000-8000-000000000102', 'Croquetear', 'Mónica', 'Rodar por la cama buscando la postura perfecta.'),
-  ('00000000-0000-4000-8000-000000000103', 'Lunestesia', null, 'Estado de sueño profundo propio de los lunes. Sin autor, para probar el color por defecto.')
+  ('00000000-0000-4000-8000-000000000103', 'Lunestesia', 'César', 'Estado de sueño profundo propio de los lunes.')
 on conflict (id) do nothing;
 
 insert into public."Viajes" (id, nombre, fecha, descripcion, imagen) values

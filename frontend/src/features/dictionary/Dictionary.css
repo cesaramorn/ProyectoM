@@ -1,6 +1,192 @@
 .dictionary {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Colores de autor: uno vivo para las marcas y otro oscuro para el texto, que debe leerse bien. */
+.dictionary [data-author="César"] {
+  --author-mark: #f4b400;
+  --author-ink: #805700;
+}
+
+.dictionary [data-author="Mónica"] {
+  --author-mark: #a760d3;
+  --author-ink: #7b35a8;
+}
+
+.dictionary-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
+}
+
+.dictionary-title {
+  margin: 1rem 0;
+  text-align: left;
+  color: var(--color-ink);
+}
+
+.dictionary-button {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+
+  background-color: var(--color-ink);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dictionary-button:hover {
+  background-color: var(--color-accent);
+}
+
+/* Hoja del diccionario */
+.dictionary-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(27, 27, 50, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.dictionary-count {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.dictionary-group {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(27, 27, 50, 0.15);
+}
+
+.dictionary-letter {
+  margin: 0;
+
+  /* Deja sitio al menú fijo al saltar desde el índice. */
+  scroll-margin-top: calc(60px + 1.5rem);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--color-ink);
+}
+
+/* Recibe el foco desde el índice, pero no es un control. */
+.dictionary-letter:focus {
+  outline: none;
+}
+
+/* Mensajes */
+.dictionary-message {
+  margin: 0;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.dictionary-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+}
+
+.dictionary-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+
+  color: var(--color-error);
+  background-color: #fdeeec;
+  border-radius: 12px;
+}
+
+.dictionary-error-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.dictionary-link {
+  min-height: 44px;
+  padding: 0 0.5rem;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dictionary-button:focus-visible,
+.dictionary-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  /* Aprovecha parte del margen lateral de la página. */
+  .dictionary {
+    width: auto;
+    margin: 0 -1rem;
+  }
+
+  .dictionary-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .dictionary-title {
+    margin: 0.5rem 0;
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  .dictionary-sheet {
+    padding: 1.25rem;
+  }
+
+  .dictionary-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  .dictionary-letter {
+    scroll-margin-top: calc(52px + 1.25rem);
+    font-size: 3.25rem;
+  }
 }
