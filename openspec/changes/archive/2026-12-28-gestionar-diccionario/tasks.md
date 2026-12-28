@@ -34,5 +34,5 @@
 - [x] 5.1 Lint, tests y build sin errores
 - [x] 5.2 Recorrer en el navegador, en escritorio y por debajo de 768px, consulta, búsqueda, alta, edición y borrado, también con teclado
 - [x] 5.3 **Desarrollador:** probar el cambio en desarrollo con sesión iniciada y dar el visto bueno
-- [ ] 5.4 **Desarrollador:** ejecutar la migración en el editor SQL de producción, antes de publicar la web
-- [ ] 5.5 Comprobar que los catálogos de los dos proyectos coinciden
+- [x] 5.4 **Desarrollador:** ejecutar la migración en el editor SQL de producción, antes de publicar la web
+- [x] 5.5 Comprobar que los catálogos de los dos proyectos coinciden
