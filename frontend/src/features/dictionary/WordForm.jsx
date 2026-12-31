@@ -1,6 +1,8 @@
 import { useId, useRef, useState } from "react";
 
-import WordDialog from "./WordDialog";
+import Dialog from "../../components/dialog/Dialog";
+import FormField from "../../components/form/FormField";
+
 import { getWordErrorMessage } from "./wordErrors";
 import { AUTHORS, cleanFields, validateWord } from "./words";
 
@@ -19,7 +21,7 @@ import "./WordForm.css";
  * @param {() => void} props.onClose Se llama al cancelar.
  */
 function WordForm({ word, words, onSubmit, onClose }) {
-  const id = useId();
+  const authorErrorId = useId();
   const formRef = useRef(null);
   const [fields, setFields] = useState({
     palabra: word?.palabra ?? "",
@@ -71,60 +73,33 @@ function WordForm({ word, words, onSubmit, onClose }) {
     }
   };
 
-  /**
-   * Prepara los atributos que relacionan un campo con su mensaje de error.
-   *
-   * @param {string} name Nombre del campo.
-   * @return {object} Atributos `aria`.
-   */
-  const getErrorProps = (name) => ({
-    "aria-invalid": Boolean(errors[name]),
-    "aria-describedby": errors[name] ? `${id}-${name}-error` : undefined,
-  });
-
-  /**
-   * Muestra el error de un campo, si lo tiene.
-   *
-   * @param {string} name Nombre del campo.
-   * @return {React.ReactNode} Mensaje, o `undefined`.
-   */
-  const renderError = (name) => errors[name] && (
-    <p id={`${id}-${name}-error`} className="word-form-error">{errors[name]}</p>
-  );
-
   return (
-    <WordDialog title={word ? "Editar palabra" : "Nueva palabra"} busy={saving} onClose={onClose}>
+    <Dialog title={word ? "Editar palabra" : "Nueva palabra"} busy={saving} onClose={onClose}>
       <form ref={formRef} className="word-form" noValidate onSubmit={handleSubmit}>
-        <div className="word-form-field">
-          <label className="word-form-label" htmlFor={`${id}-palabra`}>Palabra</label>
-          <input
-            id={`${id}-palabra`}
-            className="word-form-input"
-            name="palabra"
-            autoComplete="off"
-            value={fields.palabra}
-            onChange={handleChange}
-            {...getErrorProps("palabra")}
-          />
-          {renderError("palabra")}
-        </div>
+        <FormField
+          label="Palabra"
+          name="palabra"
+          autoComplete="off"
+          value={fields.palabra}
+          error={errors.palabra}
+          onChange={handleChange}
+        />
+        <FormField
+          as="textarea"
+          label="Definición"
+          name="definicion"
+          rows={4}
+          value={fields.definicion}
+          error={errors.definicion}
+          onChange={handleChange}
+        />
 
-        <div className="word-form-field">
-          <label className="word-form-label" htmlFor={`${id}-definicion`}>Definición</label>
-          <textarea
-            id={`${id}-definicion`}
-            className="word-form-input word-form-input--multiline"
-            name="definicion"
-            rows={4}
-            value={fields.definicion}
-            onChange={handleChange}
-            {...getErrorProps("definicion")}
-          />
-          {renderError("definicion")}
-        </div>
-
-        <fieldset className="word-form-field" {...getErrorProps("autor")}>
-          <legend className="word-form-label">¿De quién es?</legend>
+        <fieldset
+          className="form-field"
+          aria-invalid={Boolean(errors.autor)}
+          aria-describedby={errors.autor ? authorErrorId : undefined}
+        >
+          <legend className="form-field-label">¿De quién es?</legend>
           <div className="word-form-authors">
             {AUTHORS.map((author) => (
               <label key={author} className="word-form-author" data-author={author}>
@@ -140,25 +115,27 @@ function WordForm({ word, words, onSubmit, onClose }) {
               </label>
             ))}
           </div>
-          {renderError("autor")}
+          {errors.autor && (
+            <p id={authorErrorId} className="form-field-error">{errors.autor}</p>
+          )}
         </fieldset>
 
-        {submitError && <p className="word-dialog-error" role="alert">{submitError}</p>}
+        {submitError && <p className="dialog-error" role="alert">{submitError}</p>}
 
-        <div className="word-dialog-actions">
-          <button type="button" className="word-dialog-button" disabled={saving} onClick={onClose}>
+        <div className="dialog-actions">
+          <button type="button" className="dialog-button" disabled={saving} onClick={onClose}>
             Cancelar
           </button>
           <button
             type="submit"
-            className="word-dialog-button word-dialog-button--primary"
+            className="dialog-button dialog-button--primary"
             disabled={saving}
           >
             {saving ? "Guardando…" : "Guardar"}
           </button>
         </div>
       </form>
-    </WordDialog>
+    </Dialog>
   );
 }
 

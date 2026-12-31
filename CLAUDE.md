@@ -60,7 +60,9 @@ web publicada usan los datos reales: no crear, editar ni borrar nada ahí para p
 
 - `src/features/<nombre>/`: cada funcionalidad con su página, componentes, CSS, utilidades,
   tests y consultas. Una funcionalidad no importa de otra, salvo de `auth`.
-- Lo que usen dos o más va a `src/components/` (interfaz) o `src/utils/` (funciones).
+- Lo que usen dos o más va a `src/components/` (interfaz) o `src/utils/` (funciones). Ya hay ventana
+  (`dialog/Dialog`), confirmación de borrado (`dialog/ConfirmDelete`), campos (`form/FormField`), botón de
+  añadir, aviso de error de carga y traducción de errores (`supabaseErrors.js`); Recetas aún no los usa.
 - Las consultas a Supabase van en el `*Api.js` de cada funcionalidad. Son los únicos que
   importan `supabaseClient`, junto con `AuthContext`. Lanzan el error y la página lo muestra.
 - Rutas en `src/App.jsx`. Usar siempre `HashRouter`: GitHub Pages no admite `BrowserRouter`.
@@ -75,6 +77,7 @@ web publicada usan los datos reales: no crear, editar ni borrar nada ahí para p
   login. La lógica está en `features/auth/recovery.js`.
 - Los errores de acceso se traducen por su `code` en `features/auth/authErrors.js`. La longitud mínima
   de contraseña está en `features/auth/validation.js` y en el panel de Supabase; cambiarlas a la vez.
+- El viaje abierto depende de la dirección (`/travel/:id`, la misma ruta que el álbum), para que «atrás» lo cierre.
 - `/ProyectoM/` está fijado en `vite.config.js` y en `features/auth/authApi.js`; cambiarlos a la vez.
 
 ## Supabase
@@ -122,16 +125,20 @@ Esto es lo que usa el código (`Cartas` y
 | Tabla | Columnas |
 |---|---|
 | `Palabras` | `id`, `palabra` (única, sin distinguir mayúsculas), `definicion`, `autor` («César» o «Mónica») |
-| `Viajes` | `id`, `nombre`, `fecha`, `descripcion`, `imagen` |
+| `Viajes` | `id`, `nombre`, `fecha`, `descripcion`, `imagenes` (de 1 a 8; la primera es la portada) |
 | `Recetas` | `id`, `titulo`, `descripcion`, `imagen`, `tiempo` (minutos), `ingredientes`, `preparacion`, `etiquetas` |
 
-- `Viajes.fecha` es texto con formato "marzo de 2024"; se ordena con `features/travel/date.js`.
+- `Viajes.fecha` es texto con formato "marzo de 2024", que la tabla comprueba; se ordena con
+  `features/travel/date.js`. El máximo de fotos está en la tabla y en `features/travel/travels.js`;
+  cambiarlos a la vez.
+- `Viajes.imagen` ya no se usa. Se elimina con una migración después de publicar la web con varias fotos.
 - `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`features/recipes/pgArray.js`);
   `ingredientes` y `preparacion` se envían como arrays normales.
-- Las fotos están en los buckets privados `recetas` y `viajes`. `imagen` guarda la URL pública, que
-  ya no abre la foto pero identifica el archivo; para mostrarla se usa `imagenUrl`, un enlace
-  temporal que añade `src/utils/storageImages.js`. No guardar nunca `imagenUrl`.
-- Tipos y tamaño permitidos: en los buckets y en `features/recipes/imageFile.js`; cambiarlos a la vez.
+- Las fotos están en los buckets privados `recetas` y `viajes`. `imagen` e `imagenes` guardan la URL
+  pública, que ya no abre la foto pero identifica el archivo; para mostrarla se usa `imagenUrl`, un
+  enlace temporal que se obtiene con `src/utils/storageImages.js`. No guardar nunca `imagenUrl`.
+- Las fotos de viajes se reducen en el navegador antes de subirlas (`features/travel/resizeImage.js`).
+- Tipos y tamaño permitidos: en los buckets y en `src/utils/imageFile.js`; cambiarlos a la vez.
 
 ## Convenciones
 

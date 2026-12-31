@@ -1,4 +1,4 @@
-.word-dialog {
+.dialog {
   width: calc(100% - 2rem);
   max-width: 520px;
   max-height: calc(100dvh - 2rem);
@@ -12,11 +12,15 @@
   box-shadow: 0 18px 45px rgba(27, 27, 50, 0.25);
 }
 
-.word-dialog::backdrop {
+.dialog--wide {
+  max-width: 960px;
+}
+
+.dialog::backdrop {
   background-color: rgba(27, 27, 50, 0.45);
 }
 
-.word-dialog-title {
+.dialog-title {
   margin: 0 0 1.25rem;
 
   font-family: "Cormorant Garamond", serif;
@@ -25,7 +29,7 @@
   line-height: 1.1;
 }
 
-.word-dialog-error {
+.dialog-error {
   margin: 0;
   padding: 0.75rem 0.9rem;
 
@@ -37,13 +41,13 @@
   border-radius: 10px;
 }
 
-.word-dialog-actions {
+.dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
 }
 
-.word-dialog-button {
+.dialog-button {
   min-height: 48px;
   padding: 0 1.4rem;
 
@@ -58,46 +62,46 @@
   transition: background-color 0.2s ease;
 }
 
-.word-dialog-button:hover:not(:disabled) {
+.dialog-button:hover:not(:disabled) {
   background-color: rgba(27, 27, 50, 0.07);
 }
 
-.word-dialog-button--primary {
+.dialog-button--primary {
   color: white;
   background-color: var(--color-ink);
   border-color: transparent;
 }
 
-.word-dialog-button--primary:hover:not(:disabled) {
+.dialog-button--primary:hover:not(:disabled) {
   background-color: var(--color-accent);
 }
 
-.word-dialog-button--danger {
+.dialog-button--danger {
   color: white;
   background-color: var(--color-error);
   border-color: transparent;
 }
 
-.word-dialog-button--danger:hover:not(:disabled) {
+.dialog-button--danger:hover:not(:disabled) {
   background-color: #7f1c13;
 }
 
-.word-dialog-button:disabled {
+.dialog-button:disabled {
   opacity: 0.7;
   cursor: progress;
 }
 
-.word-dialog-button:focus-visible {
+.dialog-button:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
-  .word-dialog {
+  .dialog {
     padding: 1.5rem 1.25rem;
   }
 
-  .word-dialog-button {
+  .dialog-button {
     flex: 1;
     padding: 0 0.75rem;
   }

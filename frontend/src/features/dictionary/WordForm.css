@@ -4,56 +4,6 @@
   gap: 1.25rem;
 }
 
-.word-form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.word-form-label {
-  padding: 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.word-form-input {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 0.9rem;
-
-  /* Con menos de 16px, iOS amplía la página al enfocar el campo. */
-  font-size: 1rem;
-  color: var(--color-ink);
-
-  background-color: white;
-  border: 1px solid var(--color-field-border);
-  border-radius: 12px;
-}
-
-.word-form-input--multiline {
-  padding: 0.75rem 0.9rem;
-  line-height: 1.5;
-  resize: vertical;
-}
-
-.word-form-input[aria-invalid="true"] {
-  border-color: var(--color-error);
-}
-
-.word-form-input:focus-visible {
-  outline: 3px solid var(--color-focus);
-}
-
-.word-form-error {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--color-error);
-}
-
 .word-form-authors {
   display: flex;
   gap: 0.75rem;

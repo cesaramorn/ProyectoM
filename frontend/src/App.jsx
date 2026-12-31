@@ -37,7 +37,7 @@ function App() {
               {/* Private routes */}
               <Route element={<RequireAuth />}>
                 <Route element={<Layout />}>
-                  <Route path="/travel" element={<Travel />} />
+                  <Route path="/travel/:id?" element={<Travel />} />
                   <Route path="/dictionary" element={<Dictionary />} />
                   <Route path="/recipes" element={<Recipes />} />
                 </Route>

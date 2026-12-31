@@ -9,10 +9,18 @@ insert into public."Palabras" (id, palabra, autor, definicion) values
   ('00000000-0000-4000-8000-000000000103', 'Lunestesia', 'César', 'Estado de sueño profundo propio de los lunes.')
 on conflict (id) do nothing;
 
-insert into public."Viajes" (id, nombre, fecha, descripcion, imagen) values
-  ('00000000-0000-4000-8000-000000000201', 'Villa Ejemplo', 'marzo de 2024', 'Un pueblo inventado con mucho viento.', 'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%237fb7be''/%3E%3C/svg%3E'),
-  ('00000000-0000-4000-8000-000000000202', 'Isla de Prueba', 'agosto de 2025', 'Playas imaginarias y helados de mentira.', 'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%23f2c078''/%3E%3C/svg%3E'),
-  ('00000000-0000-4000-8000-000000000203', 'Monte Ficticio', 'diciembre de 2024', 'Una excursión que nunca ocurrió.', 'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%2398a886''/%3E%3C/svg%3E')
+-- Uno con varias fotos, incluida una vertical, y dos del mismo año.
+insert into public."Viajes" (id, nombre, fecha, descripcion, imagenes) values
+  ('00000000-0000-4000-8000-000000000201', 'Villa Ejemplo', 'marzo de 2024', 'Un pueblo inventado con mucho viento.',
+   array['data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%237fb7be''/%3E%3C/svg%3E']),
+  ('00000000-0000-4000-8000-000000000202', 'Isla de Prueba', 'agosto de 2025', 'Playas imaginarias y helados de mentira.',
+   array[
+     'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%23f2c078''/%3E%3C/svg%3E',
+     'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 3 4''%3E%3Crect width=''3'' height=''4'' fill=''%23d98c5f''/%3E%3C/svg%3E',
+     'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%235f9ed9''/%3E%3C/svg%3E'
+   ]),
+  ('00000000-0000-4000-8000-000000000203', 'Monte Ficticio', 'diciembre de 2024', 'Una excursión que nunca ocurrió.',
+   array['data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 4 3''%3E%3Crect width=''4'' height=''3'' fill=''%2398a886''/%3E%3C/svg%3E'])
 on conflict (id) do nothing;
 
 insert into public."Recetas" (id, titulo, descripcion, ingredientes, preparacion, tiempo, imagen, etiquetas) values

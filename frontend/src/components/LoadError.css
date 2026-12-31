@@ -1,0 +1,38 @@
+.load-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+
+  color: var(--color-error);
+  background-color: #fdeeec;
+  border-radius: 12px;
+}
+
+.load-error-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.load-error-retry {
+  min-height: 44px;
+  padding: 0 0.5rem;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.load-error-retry:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

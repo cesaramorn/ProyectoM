@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { addImageUrls, getStoragePath } from "./storageImages";
+import { addImageUrls, getImageUrls, getStoragePath } from "./storageImages";
 
 const base = "https://proyecto.supabase.co/storage/v1/object/public";
 
@@ -26,6 +26,28 @@ describe("getStoragePath", () => {
     ["nula", null],
   ])("devuelve null con una imagen %s", (_, url) => {
     expect(getStoragePath(url, "recetas")).toBeNull();
+  });
+});
+
+describe("getImageUrls", () => {
+  it("conserva el orden y mezcla imágenes del bucket, ajenas y sin enlace", async () => {
+    // La respuesta llega en otro orden y sin una de las fotos.
+    const sign = vi.fn().mockResolvedValue({
+      data: [
+        { path: "b.jpg", signedUrl: "https://firmada/b" },
+        { path: "a.jpg", signedUrl: "https://firmada/a" },
+      ],
+      error: null,
+    });
+    const images = [
+      `${base}/viajes/a.jpg`,
+      "data:image/svg+xml,abc",
+      `${base}/viajes/c.jpg`,
+      `${base}/viajes/b.jpg`,
+    ];
+
+    expect(await getImageUrls(images, "viajes", sign))
+      .toEqual(["https://firmada/a", "data:image/svg+xml,abc", null, "https://firmada/b"]);
   });
 });
 

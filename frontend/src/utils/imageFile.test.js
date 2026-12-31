@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getImageError, MAX_IMAGE_BYTES } from "./imageFile";
+import { getImageError } from "./imageFile";
 
 describe("getImageError", () => {
   it.each(["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"])("acepta %s", (type) => {
@@ -11,8 +11,10 @@ describe("getImageError", () => {
     expect(getImageError({ type, size: 1000 })).toMatch("debe ser JPG");
   });
 
-  it("acepta justo 8 MB y rechaza un byte más", () => {
-    expect(getImageError({ type: "image/png", size: MAX_IMAGE_BYTES })).toBeNull();
-    expect(getImageError({ type: "image/png", size: MAX_IMAGE_BYTES + 1 })).toMatch("8 MB");
+  it.each([[undefined, 8], [30, 30]])("con el máximo %s, acepta justo %i MB y ni un byte más", (maxMb, mb) => {
+    const size = mb * 1024 * 1024;
+
+    expect(getImageError({ type: "image/png", size }, maxMb)).toBeNull();
+    expect(getImageError({ type: "image/png", size: size + 1 }, maxMb)).toMatch(`${mb} MB`);
   });
 });

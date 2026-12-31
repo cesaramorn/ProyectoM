@@ -1,10 +1,10 @@
-.delete-word {
+.confirm-delete {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.delete-word-text {
+.confirm-delete-text {
   margin: 0;
   line-height: 1.6;
   overflow-wrap: anywhere;

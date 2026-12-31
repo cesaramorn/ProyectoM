@@ -1,0 +1,119 @@
+.photo-carousel {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  border-radius: 12px;
+}
+
+.photo-carousel-track {
+  display: flex;
+  height: min(60vh, 560px);
+  height: min(60dvh, 560px);
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photo-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Por dentro, porque el contenedor recorta lo que sobresale. */
+.photo-carousel-track:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.photo-carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.photo-carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-carousel-missing {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: white;
+}
+
+.photo-carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+
+  font-size: 1.5rem;
+  color: var(--color-ink);
+
+  background-color: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.photo-carousel-button--previous {
+  left: 0.75rem;
+}
+
+.photo-carousel-button--next {
+  right: 0.75rem;
+}
+
+.photo-carousel-button:hover {
+  background-color: white;
+}
+
+.photo-carousel-button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.photo-carousel-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.photo-carousel-position {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+
+  background-color: rgba(27, 27, 50, 0.75);
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  .photo-carousel-track {
+    height: 45vh;
+    height: 45dvh;
+  }
+}

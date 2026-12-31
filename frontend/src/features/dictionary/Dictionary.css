@@ -31,30 +31,6 @@
   color: var(--color-ink);
 }
 
-.dictionary-button {
-  flex-shrink: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0 1.25rem;
-
-  font-size: 1rem;
-  font-weight: 600;
-  color: white;
-
-  background-color: var(--color-ink);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.dictionary-button:hover {
-  background-color: var(--color-accent);
-}
-
 /* Hoja del diccionario */
 .dictionary-sheet {
   display: flex;
@@ -116,24 +92,6 @@
   padding: 1.5rem 0;
 }
 
-.dictionary-error {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 1rem;
-
-  color: var(--color-error);
-  background-color: #fdeeec;
-  border-radius: 12px;
-}
-
-.dictionary-error-text {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
 .dictionary-link {
   min-height: 44px;
   padding: 0 0.5rem;
@@ -150,7 +108,6 @@
   cursor: pointer;
 }
 
-.dictionary-button:focus-visible,
 .dictionary-link:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;

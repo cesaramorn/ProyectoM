@@ -24,20 +24,19 @@ export function getStoragePath(url, bucket) {
 }
 
 /**
- * Añade a cada fila `imagenUrl`, la dirección con la que se puede mostrar su foto.
+ * Obtiene las direcciones con las que se pueden mostrar varias imágenes, con una sola petición.
  *
- * `imagen` no se toca porque es lo que se vuelve a guardar al editar: un enlace temporal
- * guardado dejaría de funcionar al caducar. Las imágenes ajenas al bucket se muestran tal cual.
- * Si no se consigue algún enlace, esa fila queda sin foto y el resto se muestra igual.
+ * Las imágenes ajenas al bucket se muestran tal cual. Si no se consigue algún enlace, esa imagen
+ * queda sin dirección y el resto se muestra igual.
  *
- * @param {object[]} rows Filas con la columna `imagen`.
+ * @param {(string | null)[]} images URLs guardadas en la tabla.
  * @param {string} bucket Nombre del bucket.
  * @param {(paths: string[]) => Promise<{data: object[] | null, error: Error | null}>} sign
  *   Pide a Supabase los enlaces temporales de varias rutas a la vez.
- * @return {Promise<object[]>} Copia de las filas con `imagenUrl`, que es `null` si no hay foto.
+ * @return {Promise<(string | null)[]>} Direcciones en el mismo orden; `null` si no hay imagen.
  */
-export async function addImageUrls(rows, bucket, sign) {
-  const paths = rows.map((row) => getStoragePath(row.imagen, bucket));
+export async function getImageUrls(images, bucket, sign) {
+  const paths = images.map((image) => getStoragePath(image, bucket));
   const uniquePaths = [...new Set(paths.filter(Boolean))];
   const signedUrls = new Map();
 
@@ -53,8 +52,23 @@ export async function addImageUrls(rows, bucket, sign) {
     }
   }
 
-  return rows.map((row, i) => ({
-    ...row,
-    imagenUrl: (paths[i] ? signedUrls.get(paths[i]) : row.imagen) || null,
-  }));
+  return images.map((image, i) => (paths[i] ? signedUrls.get(paths[i]) : image) || null);
+}
+
+/**
+ * Añade a cada fila `imagenUrl`, la dirección con la que se puede mostrar su foto.
+ *
+ * `imagen` no se toca porque es lo que se vuelve a guardar al editar: un enlace temporal
+ * guardado dejaría de funcionar al caducar.
+ *
+ * @param {object[]} rows Filas con la columna `imagen`.
+ * @param {string} bucket Nombre del bucket.
+ * @param {(paths: string[]) => Promise<{data: object[] | null, error: Error | null}>} sign
+ *   Pide los enlaces temporales, como en `getImageUrls`.
+ * @return {Promise<object[]>} Copia de las filas con `imagenUrl`, que es `null` si no hay foto.
+ */
+export async function addImageUrls(rows, bucket, sign) {
+  const urls = await getImageUrls(rows.map((row) => row.imagen), bucket, sign);
+
+  return rows.map((row, i) => ({ ...row, imagenUrl: urls[i] }));
 }

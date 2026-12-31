@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FiPlus } from "react-icons/fi";
+
+import AddButton from "../../components/AddButton";
+import ConfirmDelete from "../../components/dialog/ConfirmDelete";
+import LoadError from "../../components/LoadError";
 
 import AlphabetIndex from "./AlphabetIndex";
-import DeleteWord from "./DeleteWord";
 import WordEntry from "./WordEntry";
 import WordForm from "./WordForm";
 import WordToolbar from "./WordToolbar";
@@ -117,28 +119,17 @@ function Dictionary() {
       <header className="dictionary-header">
         <h1 className="page-title dictionary-title">Algunas de nuestras palabras...</h1>
         {words && (
-          <button
-            ref={addButtonRef}
-            type="button"
-            className="dictionary-button"
-            onClick={() => setDialog({ type: "form", word: null })}
-          >
-            <FiPlus aria-hidden="true" />
+          <AddButton ref={addButtonRef} onClick={() => setDialog({ type: "form", word: null })}>
             Añadir palabra
-          </button>
+          </AddButton>
         )}
       </header>
 
       {loadError && (
-        <div className="dictionary-error" role="alert">
-          <p className="dictionary-error-text">
-            {words ? "La lista puede no estar al día. " : "No se han podido cargar las palabras. "}
-            {loadError}
-          </p>
-          <button type="button" className="dictionary-link" onClick={refreshWords}>
-            Reintentar
-          </button>
-        </div>
+        <LoadError onRetry={refreshWords}>
+          {words ? "La lista puede no estar al día. " : "No se han podido cargar las palabras. "}
+          {loadError}
+        </LoadError>
       )}
 
       {!words && !loadError && (
@@ -206,7 +197,14 @@ function Dictionary() {
         />
       )}
       {dialog?.type === "delete" && (
-        <DeleteWord word={dialog.word} onConfirm={handleDelete} onClose={closeDialog} />
+        <ConfirmDelete
+          title="Borrar palabra"
+          onConfirm={handleDelete}
+          getErrorMessage={getWordErrorMessage}
+          onClose={closeDialog}
+        >
+          ¿Quieres borrar <strong>«{dialog.word.palabra}»</strong> del diccionario? No se puede deshacer.
+        </ConfirmDelete>
       )}
     </section>
   );

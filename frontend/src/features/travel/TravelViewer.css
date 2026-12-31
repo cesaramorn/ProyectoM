@@ -1,0 +1,78 @@
+/* La ventana es el contenedor del botón de cerrar, que va a la altura del título. */
+.dialog:has(> .travel-viewer) .dialog-title {
+  padding-right: 3rem;
+  overflow-wrap: anywhere;
+}
+
+.travel-viewer {
+  display: flex;
+  flex-direction: column;
+}
+
+.travel-viewer-date {
+  margin: 1.25rem 0 0;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.travel-viewer-date::first-letter {
+  text-transform: uppercase;
+}
+
+.travel-viewer-description {
+  margin: 0.5rem 0 0;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.travel-viewer .dialog-actions {
+  margin-top: 1.5rem;
+}
+
+.travel-viewer-action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.travel-viewer-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+
+  font-size: 1.5rem;
+  color: var(--color-ink);
+
+  background: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.travel-viewer-close:hover {
+  background-color: rgba(27, 27, 50, 0.07);
+}
+
+.travel-viewer-close:focus-visible {
+  outline: 3px solid var(--color-focus);
+}
+
+@media (max-width: 768px) {
+  .travel-viewer-close {
+    top: 1rem;
+    right: 0.75rem;
+  }
+}

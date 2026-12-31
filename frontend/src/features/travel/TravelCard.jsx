@@ -1,45 +1,41 @@
+import { FiImage } from "react-icons/fi";
+import { Link } from "react-router-dom";
+
+import { splitMonthYear } from "./date";
+
 import "./TravelCard.css";
 
 /**
- * Tarjeta de un viaje, con su foto y su descripción.
+ * Postal de un viaje en el álbum: portada, nombre y mes. Enlaza con la dirección del viaje.
+ *
+ * El enlace indica que se viene del álbum, para que al cerrar el viaje se pueda retroceder.
  *
  * @param {object} props Props del componente.
- * @param {string | null} props.image URL de la foto, o `null` si no se puede mostrar.
- * @param {string} props.title Nombre del viaje.
- * @param {string} props.date Fecha en texto, como "marzo de 2024".
- * @param {string} props.description Descripción del viaje.
+ * @param {object} props.travel Viaje, con sus `fotos`.
  */
-function TravelCard({
-  image,
-  title,
-  date,
-  description,
-}) {
+function TravelCard({ travel }) {
+  const cover = travel.fotos[0].imagenUrl;
+  const photoCount = travel.fotos.length;
+
   return (
-    <article className="travel-card">
-      {image && (
-        <img
-          className="travel-card-image"
-          src={image}
-          alt={title}
-          loading="lazy"
-        />
-      )}
-
-      <div className="travel-card-content">
-        <h2 className="travel-card-title">
-          {title}
-        </h2>
-
-        <p className="travel-card-date">
-          {date}
-        </p>
-
-        <p className="travel-card-description">
-          {description}
-        </p>
-      </div>
-    </article>
+    <Link className="travel-card" to={`/travel/${travel.id}`} state={{ fromAlbum: true }}>
+      <span className="travel-card-cover">
+        {cover ? (
+          <img className="travel-card-image" src={cover} alt="" loading="lazy" />
+        ) : (
+          <FiImage className="travel-card-placeholder" aria-hidden="true" />
+        )}
+        {photoCount > 1 && (
+          <span className="travel-card-count">
+            <FiImage aria-hidden="true" />
+            {photoCount}
+            <span className="travel-card-count-label"> fotos</span>
+          </span>
+        )}
+      </span>
+      <span className="travel-card-title">{travel.nombre}</span>
+      <span className="travel-card-month">{splitMonthYear(travel.fecha).mes}</span>
+    </Link>
   );
 }
 

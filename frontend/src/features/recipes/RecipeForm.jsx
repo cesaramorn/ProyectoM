@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { getImageError, IMAGE_TYPES } from "./imageFile";
+import { getImageError, IMAGE_TYPES } from "../../utils/imageFile";
 
 import "./RecipeForm.css";
 
