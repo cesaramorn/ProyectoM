@@ -131,7 +131,6 @@ Esto es lo que usa el código (`Cartas` y
 - `Viajes.fecha` es texto con formato "marzo de 2024", que la tabla comprueba; se ordena con
   `features/travel/date.js`. El máximo de fotos está en la tabla y en `features/travel/travels.js`;
   cambiarlos a la vez.
-- `Viajes.imagen` ya no se usa. Se elimina con una migración después de publicar la web con varias fotos.
 - `Recetas.etiquetas` se convierte con `parsePgArray` y `toPgArray` (`features/recipes/pgArray.js`);
   `ingredientes` y `preparacion` se envían como arrays normales.
 - Las fotos están en los buckets privados `recetas` y `viajes`. `imagen` e `imagenes` guardan la URL
