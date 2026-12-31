@@ -47,8 +47,8 @@
 - [x] 6.4 **Desarrollador:** ejecutar `gestionar_viajes` en el editor SQL de producción, antes de publicar la web
 - [x] 6.5 Publicar cuando el desarrollador lo pida; verificar que la web muestra los viajes con sus fotos
 - [x] 6.6 Después de publicar, aplicar `quitar_imagen_viajes` en desarrollo y guardarla; verificar que la página sigue funcionando
-- [ ] 6.7 **Desarrollador:** ejecutar `quitar_imagen_viajes` en producción
-- [ ] 6.8 Comprobar que los catálogos de los dos proyectos coinciden
+- [x] 6.7 **Desarrollador:** ejecutar `quitar_imagen_viajes` en producción
+- [x] 6.8 Comprobar que los catálogos de los dos proyectos coinciden
 
 ## Workflow follow-up
 

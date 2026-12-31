@@ -23,9 +23,9 @@ registradas como miembros.
 - **WHEN** alguien sin sesión consulta esos contenidos directamente en Supabase
 - **THEN** la petición se rechaza por falta de permisos
 
-### Requirement: Solo los miembros modifican palabras, recetas y planes
-El sistema SHALL permitir crear, editar y eliminar palabras, recetas y planes únicamente a los miembros.
-El resto de contenidos MUST ser de solo lectura desde la web.
+### Requirement: Solo los miembros modifican palabras, recetas, viajes y planes
+El sistema SHALL permitir crear, editar y eliminar palabras, recetas, viajes y planes únicamente a los
+miembros. El resto de contenidos MUST ser de solo lectura desde la web.
 
 #### Scenario: Miembro edita una receta
 - **WHEN** un miembro crea, edita o elimina una receta
@@ -35,12 +35,20 @@ El resto de contenidos MUST ser de solo lectura desde la web.
 - **WHEN** un miembro crea, edita o elimina una palabra, sea quien sea su autor
 - **THEN** el cambio se guarda
 
+#### Scenario: Miembro edita un viaje
+- **WHEN** un miembro crea, edita o elimina un viaje, o sube o elimina sus fotos
+- **THEN** el cambio se guarda
+
 #### Scenario: No miembro intenta escribir
-- **WHEN** una cuenta que no es miembro intenta crear, editar o eliminar una palabra, una receta o un plan
+- **WHEN** una cuenta que no es miembro intenta crear, editar o eliminar una palabra, una receta, un viaje o un plan
 - **THEN** no cambia ningún dato
 
+#### Scenario: No miembro intenta cambiar fotos
+- **WHEN** una cuenta que no es miembro intenta subir o eliminar una foto de viajes
+- **THEN** no cambia ningún archivo
+
 #### Scenario: Contenido de solo lectura
-- **WHEN** un miembro intenta modificar viajes o cartas desde la API pública
+- **WHEN** un miembro intenta modificar cartas desde la API pública
 - **THEN** la petición se rechaza
 
 ### Requirement: La lista de miembros no se gestiona desde la web
